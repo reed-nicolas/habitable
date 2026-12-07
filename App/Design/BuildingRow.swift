@@ -5,9 +5,14 @@ struct BuildingRow: View {
     let assessment: BuildingAssessment
     var badgeSize: CGFloat = Design.Size.badgeRow
     @ScaledMetric(relativeTo: .footnote) private var octagonSize = Design.Size.octagonRow
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: Design.Space.s) {
+        // At accessibility sizes the badge sits above the text so a long building name keeps its words whole.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Design.Space.xs))
+            : AnyLayout(HStackLayout(spacing: Design.Space.s))
+        layout {
             GradeBadge(assessment, size: badgeSize)
             VStack(alignment: .leading, spacing: Design.Space.xxs) {
                 Text(assessment.building.name)
