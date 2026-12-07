@@ -231,16 +231,19 @@ private struct ToolbarTextLabel: View {
 /// Names the selected buildings in selection order, beside one prominent button.
 private struct CompareAccessory: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let names = model.compareSelection.compactMap { model.catalog.building($0)?.name }
         HStack(spacing: Design.Space.s) {
-            Text(serialList(names))
-                .font(.hhSubheadline.weight(.semibold))
-                .foregroundStyle(.ink)
-                .lineLimit(2)
-                .truncationMode(.tail)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            if !typeSize.isAccessibilitySize {
+                Text(serialList(names))
+                    .font(.hhSubheadline.weight(.semibold))
+                    .foregroundStyle(.ink)
+                    .lineLimit(2)
+                    .truncationMode(.tail)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
             Button(names.count < 2 ? "Select 1 more to compare" : "Compare (\(names.count))") {
                 model.present(.compare)
             }

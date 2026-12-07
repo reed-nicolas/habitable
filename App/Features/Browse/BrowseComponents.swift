@@ -105,9 +105,15 @@ struct CardSectionHeader<Trailing: View>: View {
     @ViewBuilder var trailing: Trailing
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            SectionHeader(title)
-            trailing
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline) {
+                SectionHeader(title)
+                trailing
+            }
+            VStack(alignment: .leading, spacing: Design.Space.xxs) {
+                SectionHeader(title)
+                trailing
+            }
         }
         .padding(.top, Design.Space.xl - Design.Space.s)
         .padding(.horizontal, Design.Space.xxs)

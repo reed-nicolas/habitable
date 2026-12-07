@@ -6,6 +6,7 @@ struct WhatHappensNextView: View {
     @Environment(AppModel.self) private var model
     @Environment(ReportFlow.self) private var flow
     @State private var appeared = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollView {
@@ -36,7 +37,7 @@ struct WhatHappensNextView: View {
                 .frame(maxWidth: Design.Size.readingWidth)
         }
         .navigationTitle("What happens next")
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .large)
         .navigationBarBackButtonHidden()
         .sensoryFeedback(.success, trigger: appeared)
         .onAppear { appeared = true }

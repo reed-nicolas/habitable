@@ -28,13 +28,13 @@ final class BrowseFlowTests: XCTestCase {
 
         XCTAssertTrue(app.element("compare.column.larkspur-house").waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("compare.column.quince-court").exists)
-        expect(app.element("compare.row.grade"), contains: ["B · 85/100", "A · 92/100"])
+        expect(app.element("compare.row.grade"), contains: ["Grade B, 85 out of 100", "Grade A, 92 out of 100"])
         expect(app.element("compare.row.readiness"), contains: ["no filtration plan", "no cooling plan"])
         expect(app.element("compare.row.value"), contains: ["Good · 13% below Southside rents", "Fair · 13% above Southside rents"])
         app.element("compare.done").tap()
 
         app.element("browse.row.larkspur-house").tap()
-        expect(app.element("building.gradeCard"), contains: ["Grade B", "85/100"])
+        expect(app.element("building.gradeCard"), contains: ["Grade B, 85 out of 100"])
         expect(app.element("building.topFinding"), contains: ["Water dripping through the kitchen ceiling"])
         XCTAssertTrue(app.element("building.readiness.smoke").scrollIntoView(in: app))
 
@@ -93,7 +93,7 @@ final class BrowseFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Pins show the street, not the exact building."].exists)
 
         app.element("browse.map.pin.sparrow-house").waitAndTap()
-        expect(app.element("building.gradeCard"), contains: ["Grade A", "91/100"])
+        expect(app.element("building.gradeCard"), contains: ["Grade A, 91 out of 100"])
     }
 
     /// Checks the element's own label or the text inside it.

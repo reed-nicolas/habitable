@@ -5,6 +5,7 @@ struct PrimaryButton: View {
     let title: String
     var systemImage: String?
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(_ title: String, systemImage: String? = nil, action: @escaping () -> Void) {
         self.title = title
@@ -15,10 +16,10 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Group {
-                if let systemImage {
+                if let systemImage, !typeSize.isAccessibilitySize {
                     Label(title, systemImage: systemImage)
                 } else {
-                    Text(title)
+                    Text(title).multilineTextAlignment(.center)
                 }
             }
             .font(.hhHeadline)

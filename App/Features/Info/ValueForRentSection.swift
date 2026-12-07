@@ -38,8 +38,33 @@ private struct ValueMatrix: View {
     private let buckets: [(bucket: ValueBucket, title: String)] = [
         (.below, "Below area"), (.typical, "Typical"), (.above, "Above area"),
     ]
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        if typeSize.isAccessibilitySize {
+            stacked
+        } else {
+            grid
+        }
+    }
+
+    private var stacked: some View {
+        VStack(alignment: .leading, spacing: Design.Space.m) {
+            ForEach(Grade.allCases, id: \.self) { grade in
+                VStack(alignment: .leading, spacing: Design.Space.xxs) {
+                    GradeBadge(mark: .grade(grade), size: Design.Size.badgeHistory, accessibilityLabel: "Grade \(grade.rawValue)")
+                    ForEach(buckets, id: \.bucket) { column in
+                        Text("\(column.title): \(config.label(grade: grade, bucket: column.bucket).text)")
+                            .font(.hhSubheadline)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var grid: some View {
         Grid(alignment: .leading, horizontalSpacing: Design.Space.s, verticalSpacing: Design.Space.s) {
             GridRow {
                 Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
