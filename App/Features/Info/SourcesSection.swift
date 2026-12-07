@@ -6,8 +6,6 @@ struct SourcesSection: View {
 
     var body: some View {
         InfoBlock("Sources", headingID: "ratings.sources") {
-            Text("MLA 9.")
-                .foregroundStyle(.inkSecondary)
             VStack(alignment: .leading, spacing: Design.Space.s) {
                 ForEach(model.catalog.sources.sorted { $0.number < $1.number }) { source in
                     if source.number > 1 { Divider() }

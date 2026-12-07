@@ -126,9 +126,14 @@ private struct LetterEditor: View {
     private var actionBar: some View {
         VStack(spacing: Design.Space.xs) {
             if typeSize.isAccessibilitySize {
+                // The viewer shows the content as drawn, so it is given the titles the icon-only buttons hide.
                 HStack(spacing: Design.Space.s) {
-                    copyButton.accessibilityShowsLargeContentViewer()
-                    shareButton.accessibilityShowsLargeContentViewer()
+                    copyButton.accessibilityShowsLargeContentViewer {
+                        Label("Copy", systemImage: "doc.on.doc").labelStyle(.titleAndIcon)
+                    }
+                    shareButton.accessibilityShowsLargeContentViewer {
+                        Label("Share", systemImage: "square.and.arrow.up").labelStyle(.titleAndIcon)
+                    }
                 }
                 .labelStyle(.iconOnly)
             } else {
