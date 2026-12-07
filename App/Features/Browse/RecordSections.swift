@@ -52,8 +52,47 @@ struct ReadinessCard: View {
 struct CategoriesCard: View {
     let assessment: BuildingAssessment
     let grading: Grading
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        Group {
+            if typeSize.isAccessibilitySize {
+                stacked
+            } else {
+                grid
+            }
+        }
+        .card(padding: Design.Space.m)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("building.categories")
+    }
+
+    /// At accessibility sizes the name sits over the score and the bar is dropped, since the score says the same.
+    private var stacked: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(grading.categories.enumerated()), id: \.element.id) { index, category in
+                if index > 0 {
+                    Divider().overlay(.hairline)
+                }
+                let value = assessment.categoryValue(category, grading: grading)
+                VStack(alignment: .leading, spacing: Design.Space.xxs) {
+                    Text(category.name)
+                        .font(.hhSubheadline)
+                        .foregroundStyle(.ink)
+                    Text(value.text)
+                        .font(.hhSubheadline.weight(.semibold))
+                        .foregroundStyle(.ink)
+                        .monospacedDigit()
+                }
+                .frame(maxWidth: .infinity, minHeight: Design.Size.minHit, alignment: .leading)
+                .padding(.vertical, Design.Space.xs)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(category.name), \(value.accessibility)")
+            }
+        }
+    }
+
+    private var grid: some View {
         Grid(alignment: .leading, horizontalSpacing: Design.Space.s, verticalSpacing: 0) {
             ForEach(Array(grading.categories.enumerated()), id: \.element.id) { index, category in
                 if index > 0 {
@@ -88,9 +127,6 @@ struct CategoriesCard: View {
                 .accessibilityLabel("\(category.name), \(value.accessibility)")
             }
         }
-        .card(padding: Design.Space.m)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("building.categories")
     }
 }
 

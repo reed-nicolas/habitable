@@ -46,6 +46,7 @@ struct GradeCard: View {
                             .foregroundStyle(.ink)
                     }
                 }
+                .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: Design.Space.xxs) {
                 ForEach(provenanceLines, id: \.self) { line in

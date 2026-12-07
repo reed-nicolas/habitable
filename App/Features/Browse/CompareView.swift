@@ -252,6 +252,7 @@ private struct CompareCell: View {
             switch attribute {
             case .grade:
                 primary(assessment.compareGrade)
+                    .accessibilityLabel(assessment.badgeAccessibilityLabel)
                 if let critical = assessment.criticalLine {
                     Label {
                         Text(critical).foregroundStyle(.statusCritical)

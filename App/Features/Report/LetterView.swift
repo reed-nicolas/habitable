@@ -28,6 +28,7 @@ private struct LetterEditor: View {
     @State private var saveFailed = false
     @State private var isConfirmingReset = false
     @State private var pendingSave: Task<Void, Never>?
+    @Environment(\.dynamicTypeSize) private var typeSize
     /// The latest save. Each one waits for the one before, so writes land in order and `lastSaved` stays accurate.
     @State private var lastSave: Task<Void, Never>?
 
@@ -124,9 +125,17 @@ private struct LetterEditor: View {
 
     private var actionBar: some View {
         VStack(spacing: Design.Space.xs) {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Design.Space.s) { copyButton; shareButton }
-                VStack(spacing: Design.Space.s) { copyButton; shareButton }
+            if typeSize.isAccessibilitySize {
+                HStack(spacing: Design.Space.s) {
+                    copyButton.accessibilityShowsLargeContentViewer()
+                    shareButton.accessibilityShowsLargeContentViewer()
+                }
+                .labelStyle(.iconOnly)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Design.Space.s) { copyButton; shareButton }
+                    VStack(spacing: Design.Space.s) { copyButton; shareButton }
+                }
             }
             saveStatus
         }
