@@ -4903,7 +4903,7 @@
       "issueCategory": "waterLeak",
       "tier": "urgent",
       "guidance": [
-        "If water may be reaching outlets, lights, or wiring, stay out of the area and call 911 from a safe place.",
+        "If water may be reaching outlets, lights, or wiring, stay out of the area and don't touch switches or outlets. Ask your landlord to have an electrician shut off the power. Call 911 if you see sparks or smoke.",
         "Otherwise, move your things, catch the water, and tell your landlord now."
       ],
       "letterSentence": "Water is actively leaking into my home.",
@@ -4953,7 +4953,7 @@
       "tier": "urgent",
       "guidance": [
         "Tell your landlord now and ask them to fix the moisture source, not just clean the surface.",
-        "Avoid disturbing widespread mold. If you have asthma, another lung condition, or a weakened immune system, avoid the affected area and ask a health professional for advice."
+        "Avoid disturbing widespread mold. If you have asthma, another lung condition, or a weakened immune system, avoid staying in the home or being there while it's cleaned, and ask a health professional for advice."
       ],
       "letterSentence": "There is a large area of mold or spreading dampness in my home.",
       "mayRelateTo": {
@@ -5015,7 +5015,7 @@
         "Leave now. Don't use light switches, phones, or lighters inside.",
         "Once outside, call 911, then PG&E at 1-800-743-5000."
       ],
-      "letterSentence": "I smelled gas in my home.",
+      "letterSentence": "I noticed signs of a possible gas leak in my home.",
       "mayRelateTo": {
         "sourceNumber": 1,
         "text": "California Civil Code section 1941.1, which lists gas facilities in good working order"
@@ -5232,7 +5232,7 @@
       "id": "wildfire-smoke",
       "title": "Wildfire smoke indoors",
       "summary": "Wildfire smoke carries fine particles that get indoors and can worsen asthma and heart or lung conditions. A room with good filtration lowers exposure if it stays cool enough.",
-      "whatToDo": "If you can keep your home cool, close windows and doors and use a room with a properly sized HEPA air cleaner. If it gets too hot or you can't keep smoke out, go somewhere with cleaner air and cooling.",
+      "whatToDo": "If you can keep your home cool, close windows and doors and use a room with a portable air cleaner that's the right size for the room. If it gets too hot or you can't keep smoke out, go somewhere with cleaner air and cooling.",
       "climateLink": "In 2020 the Bay Area had 30 Spare the Air alerts in a row during the wildfires, a record.",
       "relatedCategories": [
         "smokeHeatReadiness"
@@ -5324,7 +5324,10 @@
       "email": null,
       "website": null,
       "sourceNumbers": [
-        22
+        22,
+        61,
+        64,
+        65
       ]
     },
     {
@@ -5377,7 +5380,7 @@
       "id": "rent-board",
       "groupId": "rights",
       "name": "Berkeley Rent Board",
-      "summary": "Counselors explain your rights on repairs, rent, and evictions (extension 1) and can tell you whether campus counseling is running. The unit lookup shows recorded coverage, starting rents, and tenancy dates for registered units. Records can be out of date.",
+      "summary": "Counselors explain your rights on repairs, rent, and evictions (extension 1). The unit lookup shows recorded coverage, starting rents, and tenancy dates for registered units. Records can be out of date.",
       "phones": [
         {
           "label": "Call the Rent Board",
@@ -5977,11 +5980,11 @@
     },
     {
       "number": 50,
-      "citation": "United States Environmental Protection Agency. “Why Wildfire Smoke Is a Health Concern.” *Wildfire Smoke and Your Patients’ Health*. Accessed 5 Dec. 2026.",
+      "citation": "United States Environmental Protection Agency. “Health Effects Attributed to Wildfire Smoke.” *Wildfire Smoke and Your Patients’ Health*. Accessed 6 Dec. 2026.",
       "links": [
         {
           "label": "EPA",
-          "url": "https://www.epa.gov/wildfire-smoke-course/why-wildfire-smoke-health-concern"
+          "url": "https://www.epa.gov/wildfire-smoke-course/health-effects-attributed-wildfire-smoke-0"
         }
       ]
     },
@@ -6116,6 +6119,70 @@
         {
           "label": "EPA",
           "url": "https://www.epa.gov/indoor-air-quality-iaq/indoor-air-quality-and-changing-outdoor-environments"
+        }
+      ]
+    },
+    {
+      "number": 64,
+      "citation": "Massachusetts Department of Fire Services. “Electrical Fire Safety.” *Mass.gov*. Accessed 6 Dec. 2026.",
+      "links": [
+        {
+          "label": "Mass.gov",
+          "url": "https://www.mass.gov/info-details/electrical-fire-safety"
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "citation": "City of Berkeley. “Report a Crime.” *City of Berkeley*. Accessed 6 Dec. 2026.",
+      "links": [
+        {
+          "label": "City of Berkeley",
+          "url": "https://berkeleyca.gov/safety-health/police/report-crime"
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "citation": "“Hypothermia: First Aid.” *Mayo Clinic*, 16 Apr. 2024. Accessed 6 Dec. 2026.",
+      "links": [
+        {
+          "label": "Mayo Clinic",
+          "url": "https://www.mayoclinic.org/first-aid/first-aid-hypothermia/basics/art-20056624"
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "citation": "Centers for Disease Control and Prevention. *Reduce Your Exposure to Mold in Your Home*. Accessed 6 Dec. 2026.",
+      "links": [
+        {
+          "label": "CDC (PDF)",
+          "url": "https://www.cdc.gov/mold-health/media/reducing-your-exposure-to-mold-H.pdf"
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "citation": "California Department of Public Health. “CDPH Extreme Heat Guidance for Local Health Jurisdictions.” *California Department of Public Health*. Accessed 6 Dec. 2026.",
+      "links": [
+        {
+          "label": "CDPH",
+          "url": "https://www.cdph.ca.gov/Programs/EPO/Pages/Extreme%20Heat%20Pages/extreme-heat-guidance-for-LHJs.aspx"
+        }
+      ]
+    },
+    {
+      "number": 69,
+      "citation": "California. *Civil Code*. Sec. 1941.3. California Legislative Information. Accessed 6 Dec. 2026.",
+      "links": [
+        {
+          "label": "California Legislative Information",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.3"
+        },
+        {
+          "label": "California Public Law (copy)",
+          "url": "https://california.public.law/codes/civil_code_section_1941.3"
         }
       ]
     }

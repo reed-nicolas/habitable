@@ -17,7 +17,7 @@ struct PrivacyView: View {
                 SectionHeader("What happens next")
             }
             Section {
-                Text("Only the problem type and month appear in the building's history. Your name, unit, description, and photos are never published.")
+                Text("The building's history shows the problem type, month, status, and any owner reply. Your name, unit, description, and photos are never published.")
                 Text("Moderators see your full report, including your name, so they can follow up.")
                 Text("Owners can reply with dated facts. Disputed entries stay out of building pages and counts until they're reviewed.")
                 Text("“Resolved” means the tenant confirmed the repair or a City record verified the correction, not just the owner's word. Students never mark a report fixed.")

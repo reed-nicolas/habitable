@@ -18,7 +18,7 @@ struct CityRequestView: View {
         let office = model.catalog.resource("housing-code-inspections")
         return List {
             Section {
-                Text("You can ask the City for a housing inspection. The City suggests telling your landlord first, and its request form asks when you did. If the City finds a violation, it issues a notice with a correction date. The City schedules a visit, and the owner should be present. The first inspection is free.")
+                Text("You can ask the City for a housing inspection. The City suggests telling your landlord first, and its request form asks when you did. If the City finds a violation, it issues a notice with a correction date. The City schedules a visit, and the owner should be present. The first inspection is free. If the City's online portal doesn't open, email its request form to hce@berkeleyca.gov or call.")
                     .font(.hhBody)
                     .foregroundStyle(.ink)
                     .listRowBackground(Color.clear)

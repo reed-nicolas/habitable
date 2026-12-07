@@ -65,7 +65,7 @@ private struct GradeRulesSection: View {
                 Text("A is 90 or above. B is 75 to under 90. C is under 75.")
             }
             InfoBlock("Climate readiness") {
-                Text("Smoke and heat readiness checks ventilation, filtration or a clean-air room, shade, and a cool room or cooling plan. These are the app's own checks; California law directs state agencies to address safe indoor temperatures. It's part of the grade. Each building page also shows it in plain words, such as “Smoke: no filtration plan.”")
+                Text("Smoke and heat readiness checks ventilation, filtration or a clean-air room, shade, and a cool room or cooling plan. These are the app's own checks; California law directs state agencies to consider safe maximum indoor temperatures. It's part of the grade. Each building page also shows it in plain words, such as “Smoke: no filtration plan.”")
             }
             InfoBlock("Critical findings") {
                 Text("Some findings are critical, such as a missing smoke alarm, exposed live wiring, no working heat, or substantial mold. A critical finding at the inspection that sets the grade caps it at C. The grade and the reason for the cap stay as issued until the next full inspection. A verified fix shows beside the grade. A critical finding from a City inspection or an earlier inspection doesn't change the grade; it shows under it until an inspection verifies the fix.")
