@@ -84,17 +84,26 @@ private struct HomeHeader: View {
 
 /// Full-width gold capsule; both Home actions use it so they carry equal weight.
 private struct HeroButtonStyle: ButtonStyle {
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.hhHeadline)
-            .foregroundStyle(.onGold)
-            .multilineTextAlignment(.center)
-            .padding(.vertical, Design.Space.xs)
-            .frame(maxWidth: .infinity, minHeight: Design.Size.heroButtonHeight)
-            .padding(.horizontal, Design.Space.m)
-            .background(.gold, in: shape)
-            .opacity(configuration.isPressed ? 0.8 : 1)
-            .contentShape(shape)
+        // Like PrimaryButton, the icon drops at accessibility sizes so long words get the full width.
+        Group {
+            if typeSize.isAccessibilitySize {
+                configuration.label.labelStyle(.titleOnly)
+            } else {
+                configuration.label
+            }
+        }
+        .font(.hhHeadline)
+        .foregroundStyle(.onGold)
+        .multilineTextAlignment(.center)
+        .padding(.vertical, Design.Space.xs)
+        .frame(maxWidth: .infinity, minHeight: Design.Size.heroButtonHeight)
+        .padding(.horizontal, Design.Space.m)
+        .background(.gold, in: shape)
+        .opacity(configuration.isPressed ? 0.8 : 1)
+        .contentShape(shape)
     }
 
     /// A capsule on one line; wrapped labels at large text sizes keep rounded corners that don't clip them.

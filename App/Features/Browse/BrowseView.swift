@@ -235,28 +235,39 @@ private struct CompareAccessory: View {
 
     var body: some View {
         let names = model.compareSelection.compactMap { model.catalog.building($0)?.name }
-        HStack(spacing: Design.Space.s) {
-            if !typeSize.isAccessibilitySize {
-                Text(serialList(names))
-                    .font(.hhSubheadline.weight(.semibold))
-                    .foregroundStyle(.ink)
-                    .lineLimit(2)
-                    .truncationMode(.tail)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            Button(names.count < 2 ? "Select 1 more to compare" : "Compare (\(names.count))") {
-                model.present(.compare)
-            }
-            .font(.hhHeadline)
-            .buttonStyle(.glassProminent)
-            .tint(.buttonFill)
-            .foregroundStyle(.onButton)
-            .disabled(names.count < 2)
+        let button = Button {
+            model.present(.compare)
+        } label: {
+            Text(names.count < 2 ? "Select 1 more to compare" : "Compare (\(names.count))")
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil)
         }
-        .padding(.leading, Design.Space.m)
-        .padding(.trailing, Design.Space.xs)
-        .padding(.vertical, Design.Space.xs)
-        .glassEffect(.regular, in: .capsule)
+        .font(.hhHeadline)
+        .buttonStyle(.glassProminent)
+        .tint(.buttonFill)
+        .foregroundStyle(.onButton)
+        .disabled(names.count < 2)
+
+        Group {
+            // The names are hidden at accessibility sizes, so the button takes the full width to keep "Compare (2)" on one line.
+            if typeSize.isAccessibilitySize {
+                button
+            } else {
+                HStack(spacing: Design.Space.s) {
+                    Text(serialList(names))
+                        .font(.hhSubheadline.weight(.semibold))
+                        .foregroundStyle(.ink)
+                        .lineLimit(2)
+                        .truncationMode(.tail)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    button
+                }
+                .padding(.leading, Design.Space.m)
+                .padding(.trailing, Design.Space.xs)
+                .padding(.vertical, Design.Space.xs)
+                .glassEffect(.regular, in: .capsule)
+            }
+        }
         .padding(.horizontal, Design.Space.m)
         .padding(.bottom, Design.Space.xs)
         .accessibilityElement(children: .contain)
