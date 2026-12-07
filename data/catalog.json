@@ -5051,7 +5051,7 @@
     },
     {
       "id": "electrical",
-      "title": "Sparks, burning smell, or water near wiring",
+      "title": "Sparks or burning smell from wiring",
       "groupId": "alarmsGasElectrical",
       "issueCategory": "gasElectrical",
       "tier": "emergency",
@@ -5980,7 +5980,7 @@
     },
     {
       "number": 50,
-      "citation": "United States Environmental Protection Agency. “Health Effects Attributed to Wildfire Smoke.” *Wildfire Smoke and Your Patients’ Health*. Accessed 6 Dec. 2026.",
+      "citation": "United States Environmental Protection Agency. “Health Effects Attributed to Wildfire Smoke.” *Wildfire Smoke and Your Patients’ Health*, 13 Oct. 2026. Accessed 6 Dec. 2026.",
       "links": [
         {
           "label": "EPA",
@@ -6144,7 +6144,7 @@
     },
     {
       "number": 66,
-      "citation": "“Hypothermia: First Aid.” *Mayo Clinic*, 16 Apr. 2024. Accessed 6 Dec. 2026.",
+      "citation": "Mayo Clinic Staff. “Hypothermia: First Aid.” *Mayo Clinic*, 16 Apr. 2024. Accessed 6 Dec. 2026.",
       "links": [
         {
           "label": "Mayo Clinic",
@@ -6154,7 +6154,7 @@
     },
     {
       "number": 67,
-      "citation": "Centers for Disease Control and Prevention. *Reduce Your Exposure to Mold in Your Home*. Accessed 6 Dec. 2026.",
+      "citation": "Centers for Disease Control and Prevention. *Reduce Your Exposure to Mold in Your Home*. 13 Sept. 2021. Accessed 6 Dec. 2026.",
       "links": [
         {
           "label": "CDC (PDF)",
@@ -6164,7 +6164,7 @@
     },
     {
       "number": 68,
-      "citation": "California Department of Public Health. “CDPH Extreme Heat Guidance for Local Health Jurisdictions.” *California Department of Public Health*. Accessed 6 Dec. 2026.",
+      "citation": "California Department of Public Health. “CDPH Guidance for Local Health Jurisdictions and Community Service Providers for Extreme Heat.” *California Department of Public Health*, 1 July 2024. Accessed 6 Dec. 2026.",
       "links": [
         {
           "label": "CDPH",

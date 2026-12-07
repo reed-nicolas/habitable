@@ -12,7 +12,7 @@ _Health grades for off-campus housing, and a place to report problems._
 
 Habitable is an iPhone and iPad app for UC Berkeley students who rent off campus. It has two purposes:
 
-- **Choose healthy housing.** Buildings with a full inspection have a dated health grade (A, B, or C) from an ASUC Housing Commission inspection, and a separate value for rent label that compares the rent with similar units nearby, taking the grade into account. Three of the six grade categories relate to climate: energy and heating, smoke and heat readiness, and water.
+- **Choose healthy housing.** Buildings with a qualifying inspection have a dated health grade (A, B, or C) from an ASUC Housing Commission inspection, and, when available, a separate value for rent label that compares the rent with similar units nearby, taking the grade into account. Three of the six grade categories relate to climate: energy and heating, smoke and heat readiness, and water.
 - **Report problems.** The app drafts a repair letter that students send their landlord by email or message. If the landlord doesn't fix the problem, the student reports it to the Commission. Moderators add reports to the building's public history each month without the student's name, and the Commission follows up to confirm the fix.
 
 <p align="center">
@@ -27,7 +27,7 @@ The video has no sound. It follows one student through the app on an iPhone.
 - **0:02** Home
 - **0:16** Browse, the map, and buildings with a C grade, no grade yet, and a critical finding
 - **0:54** Filters and Compare
-- **1:36** Saving a favorite and requesting a reinspection
+- **1:36** Saving a favorite and viewing a reinspection request
 - **1:57** How this works, value for rent, and sources
 - **3:24** A building's grade, findings, and student reports with the owner's reply
 - **4:42** Reporting no heat, writing the landlord letter, and filing the report
