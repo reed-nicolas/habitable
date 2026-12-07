@@ -1,0 +1,89 @@
+name: PH101SustainableHousing
+options:
+  bundleIdPrefix: com.reednicolas
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+targets:
+  PH101SustainableHousing:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: data
+        type: folder
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Habitable
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIAppFonts:
+          - Nunito-Bold.ttf
+          - Nunito-ExtraBold.ttf
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.reednicolas.ph101sustainablehousing
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+  PH101SustainableHousingTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PH101SustainableHousing
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.reednicolas.ph101sustainablehousing.tests
+        GENERATE_INFOPLIST_FILE: YES
+  PH101SustainableHousingUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: PH101SustainableHousing
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.reednicolas.ph101sustainablehousing.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PH101SustainableHousing
+schemes:
+  PH101SustainableHousing:
+    build:
+      targets:
+        PH101SustainableHousing: all
+        PH101SustainableHousingTests: [test]
+        PH101SustainableHousingUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - PH101SustainableHousingTests
+        - PH101SustainableHousingUITests
+    archive:
+      config: Release
