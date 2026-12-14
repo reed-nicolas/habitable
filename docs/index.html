@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Habitable</title>
-<meta name="description" content="A free app for UC Berkeley students who rent off campus to find healthier homes and report unsafe conditions.">
+<meta name="description" content="A free app for UC Berkeley students who rent off campus to find healthier, climate-ready homes and report unsafe conditions, pushing owners to fix problems.">
 <link rel="icon" href="media/app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Overpass:wght@400;600&display=swap" rel="stylesheet">
@@ -23,9 +23,9 @@
   .lead { font-size: 24px; line-height: 1.45; margin: 36px 0 20px; max-width: 34em; }
   ul { margin: 0 0 40px; padding-left: 24px; font-size: 20px; line-height: 1.5; }
   li { margin-bottom: 8px; }
-  .actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .btn { display: inline-block; background: var(--gold); color: #002676; font-weight: 600; font-size: 20px; text-decoration: none; padding: 14px 28px; border-radius: 999px; }
-  .code { font-size: 18px; color: var(--blue); }
+  .actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .btn { display: inline-block; background: var(--gold); color: #002676; font-weight: 600; font-size: 20px; text-decoration: none; padding: 14px 28px; border-radius: 999px; border: 2px solid var(--gold); }
+  .btn.secondary { background: transparent; border-color: var(--blue); color: var(--blue); }
   figure { margin: 0; }
   video { display: block; width: 100%; border-radius: 34px; border: 1px solid var(--line); }
   figcaption { margin-top: 10px; font-size: 16px; color: var(--muted); text-align: center; }
@@ -51,23 +51,23 @@
           <h1>Habitable</h1>
         </div>
         <p class="tag">Putting housing health in students' hands</p>
-        <p class="lead">A free app for UC Berkeley students who rent off campus to find healthier homes and report unsafe conditions.</p>
+        <p class="lead">A free app for UC Berkeley students who rent off campus to find healthier, climate-ready homes and report unsafe conditions, pushing owners to fix problems.</p>
         <ul>
           <li>Compare buildings by health grade before signing a lease</li>
           <li>Get clear steps when something goes wrong at home</li>
-          <li>Speak up with a dated letter, then report the problem if it isn't fixed</li>
+          <li>Speak up in writing, then report the problem if it isn't fixed</li>
         </ul>
         <div class="actions">
-          <a class="btn" href="media/tour.mp4">Watch the full tour</a>
-          <a class="code" href="https://github.com/reed-nicolas/habitable">Code on GitHub</a>
+          <a class="btn" href="media/tour.mp4">Watch the full tour video</a>
+          <a class="btn secondary" href="https://github.com/reed-nicolas/habitable">View the code</a>
         </div>
       </div>
       <figure>
-        <video src="media/tour.mp4" poster="media/tour-thumbnail.png" autoplay muted loop playsinline controls aria-label="Short demo of the Habitable app"></video>
+        <video src="media/demo-clip.mp4" poster="media/demo-poster.png" autoplay muted loop playsinline controls aria-label="Short demo of the Habitable app"></video>
         <figcaption>Short demo</figcaption>
       </figure>
     </div>
-    <footer>A UC Berkeley Public Health 101 project (Fall 2026) by Ryan Alavi, Joyce Kwon, Yewon Lee, Sam Moujaes, and Nicolas Reed.</footer>
+    <footer>A UC Berkeley Public Health 101 (Fall 2026) project by Ryan Alavi, Joyce Kwon, Yewon Lee, Sam Moujaes, and Nicolas Reed.<br>Buildings, grades, rents, and reports in this version are illustrative, made for a class project.</footer>
   </div>
 </body>
 </html>
