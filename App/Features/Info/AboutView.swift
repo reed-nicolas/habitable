@@ -58,10 +58,9 @@ private struct AboutTopic: Identifiable {
 
     static let all = [
         AboutTopic(title: "Why it's a climate issue", text: "Buildings caused 39% of Berkeley's greenhouse gas emissions in 2023, mostly from natural gas. Sealing drafts can reduce heating demand. Leaky buildings let in wildfire smoke, and homes without effective cooling can overheat in heat waves. Each building page shows its smoke and heat readiness."),
-        AboutTopic(title: "Who would run it", text: "Proposed operator: the ASUC Housing Commission, a student body that acts independently of the University. Proposed partners: the Berkeley Rent Board, City Housing Code Inspections, the Basic Needs Center, and University Health Services. No partnership is confirmed."),
+        AboutTopic(title: "Who runs it", text: "The ASUC Housing Commission, a student group that acts independently of the University, runs Habitable."),
         AboutTopic(title: "Where grades come from", text: "Housing Commission inspectors grade buildings with one published checklist, in selected units and common areas. They enter a unit only with its tenant's permission, and common areas only with the owner's. An owner can also ask for this inspection. City inspection records, obtained through public records requests, show beside the grade as official code findings and never set it. Owner self-inspection checklists are labeled as such and never count. A full grade needs observed evidence for at least 80% of applicable weighted checks, all applicable critical checks, a declared unit and common-area scope, and an inspection from the past 18 months. Without common-area access, a record stays partial."),
-        AboutTopic(title: "How it pushes for better housing", text: "Tenants tell their landlord first and report problems that don't get fixed. Housing Commission moderators check each report and add it to the building's history each month, without the student's name, and owners can reply. The Commission follows up to confirm fixes and asks for a reinspection when reports pile up. For a problem that stays unfixed, the app prepares a City inspection request; the City may inspect and, if it finds a violation, issue a notice. The Commission brings aggregated counts to the City and the Rent Board."),
-        AboutTopic(title: "Limits", text: "Grades reflect what was inspected and when. Reports are tenants' accounts until verified. This app isn't legal advice."),
+        AboutTopic(title: "How it pushes for better housing", text: "Tenants tell their landlord first and report problems that don't get fixed. Housing Commission moderators check each report and add it to the building's history each month, without the student's name, and owners can reply. The Commission follows up to confirm fixes and, when reports pile up, sends its inspector back for a new full inspection. For a problem that stays unfixed, the app prepares a City inspection request; the City may inspect and, if it finds a violation, issue a notice. The Commission brings aggregated counts to the City and the Rent Board."),
     ]
 }
 
@@ -134,24 +133,24 @@ private struct AboutLink: View {
 private struct ContactSection: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
-    @State private var showsMailFallback = false
 
     var body: some View {
-        let contact = model.catalog.contact
         Section {
             mailButton("Ask about a grade", requestID: "question", id: "about.contact.question")
             mailButton("Report a mistake in a record", requestID: "recordCorrection", id: "about.contact.correction")
             Menu {
-                Button("Request an inspection") { open("inspectionRequest") }
+                Button("Request a Commission inspection") { open("inspectionRequest") }
                 Button("Respond to a student report") { open("ownerResponse") }
             } label: {
                 Label {
                     VStack(alignment: .leading, spacing: Design.Space.xxs) {
                         Text("For landlords").foregroundStyle(.ink)
-                        Text("Request an inspection or respond to a report")
+                        Text("Request a Commission inspection or respond to a report")
                             .font(.hhFootnote)
                             .foregroundStyle(.inkSecondary)
                     }
+                    // A Menu label centers wrapped lines; the other rows are leading.
+                    .multilineTextAlignment(.leading)
                 } icon: {
                     Image(systemName: "envelope").foregroundStyle(.accent)
                 }
@@ -166,7 +165,6 @@ private struct ContactSection: View {
             }
             .textCase(nil)
         }
-        .mailFallbackAlert(isPresented: $showsMailFallback, address: contact.email)
     }
 
     private func mailButton(_ title: String, requestID: String, id: String) -> some View {
@@ -182,8 +180,6 @@ private struct ContactSection: View {
 
     private func open(_ requestID: String) {
         guard let url = model.catalog.contact.mailURL(for: requestID) else { return }
-        openURL(url) { accepted in
-            if !accepted { showsMailFallback = true }
-        }
+        openURL(url)
     }
 }

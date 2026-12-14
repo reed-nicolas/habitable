@@ -99,20 +99,24 @@ struct CategoriesCard: View {
                     Divider().overlay(.hairline)
                 }
                 let value = assessment.categoryValue(category, grading: grading)
+                // Modifiers on a GridRow apply to each cell, so the name cell alone carries the spoken label.
                 GridRow {
                     Image(systemName: category.id.symbol)
                         .foregroundStyle(.inkSecondary)
                         .frame(width: Design.Space.l)
+                        .accessibilityHidden(true)
                     Text(category.name)
                         .font(.hhSubheadline)
                         .foregroundStyle(.ink)
                         .frame(maxWidth: .infinity, minHeight: Design.Size.minHit, alignment: .leading)
+                        .accessibilityLabel("\(category.name), \(value.accessibility)")
                     if let fraction = value.fraction {
                         Gauge(value: fraction) { EmptyView() }
                             .gaugeStyle(.linearCapacity)
                             .controlSize(.mini)
                             .tint(.scoreBar)
                             .frame(width: Design.Size.badgeRow * 2)
+                            .accessibilityHidden(true)
                     } else {
                         Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
                     }
@@ -121,10 +125,9 @@ struct CategoriesCard: View {
                         .foregroundStyle(.ink)
                         .monospacedDigit()
                         .gridColumnAlignment(.trailing)
+                        .accessibilityHidden(true)
                 }
                 .padding(.vertical, Design.Space.xxs)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(category.name), \(value.accessibility)")
             }
         }
     }
@@ -229,6 +232,7 @@ struct InspectionHistoryCard: View {
                     Text(result.text)
                         .font(.hhSubheadline)
                         .foregroundStyle(.ink)
+                        .accessibilityLabel(result.accessibilityText)
                     if assessment.state == .graded, inspection.id == assessment.basis?.id {
                         Text("Current grade")
                             .font(.hhCaption.weight(.semibold))

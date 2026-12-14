@@ -61,7 +61,7 @@ enum InspectionBasis: String, Decodable, Sendable {
     var kindName: String {
         switch self {
         case .commission: "Housing Commission inspection"
-        case .voluntary: "Voluntary inspection"
+        case .voluntary: "Housing Commission inspection, owner requested"
         case .cityRoutine: "City routine inspection"
         case .cityComplaint: "City complaint inspection"
         case .ownerChecklist: "Owner checklist, not verified"
@@ -71,7 +71,7 @@ enum InspectionBasis: String, Decodable, Sendable {
     var basisLine: String {
         switch self {
         case .commission: "Based on a Housing Commission inspection"
-        case .voluntary: "Based on a voluntary inspection"
+        case .voluntary: "Based on a Housing Commission inspection, owner requested"
         case .cityRoutine: "Based on a City routine inspection"
         case .cityComplaint: "Based on a City complaint inspection"
         case .ownerChecklist: "Owner self-inspection checklist"

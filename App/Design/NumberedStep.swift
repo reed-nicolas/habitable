@@ -6,7 +6,7 @@ enum ReportSteps {
         "Housing Commission moderators check that the report is complete and that you live at the address. They don't verify the problem.",
         "Each month, reviewed reports are added to the building's history. Entries show the problem and month, not your name.",
         "The Commission follows up with tenants to confirm the fix.",
-        "When reports pile up, the Commission asks for a reinspection.",
+        "When reports pile up, the Commission sends its inspector back for a new full inspection.",
     ]
 }
 

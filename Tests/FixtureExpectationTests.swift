@@ -73,7 +73,7 @@ struct FixtureExpectationTests {
         #expect(larkspur.basisLine == "Based on a Housing Commission inspection · Oct 2026")
         #expect(larkspur.scopeLine == "3 of 12 units and common areas inspected")
         #expect(larkspur.correctionsLine == "Since the last grade: 1 finding corrected and verified")
-        #expect(larkspur.reinspectionLine == "Reinspection requested · Dec 2")
+        #expect(larkspur.reinspectionLine == "Commission reinspection requested · Dec 2")
         #expect(larkspur.primaryRent?.rentLine == "$1,300 per bedroom, 2-bedroom units")
         #expect(larkspur.primaryRent?.asOfLine == "Rent as of Aug 2026")
         #expect(larkspur.visibleHistory.map(\.id).contains("larkspur-house-h5") == false)

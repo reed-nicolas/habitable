@@ -106,8 +106,8 @@ private struct ReportDetailList: View {
 
     private var ifNotFixed: some View {
         Section {
-            Text("If the problem remains, you can ask the City to inspect. The City suggests telling your landlord first. If the City finds a violation, it issues a notice with a correction date.")
-            NavigationLink(value: AppRoute.cityRequest(reportID: report.id)) {
+            Text("If the problem remains, you can ask the City to inspect. The City asks tenants to tell their landlord first. If the City finds a violation, it issues a notice with a correction date.")
+            NavigationLink(value: AppRoute.cityRequest(details: report.details)) {
                 Label("Prepare a City inspection request", systemImage: "checklist")
                     .font(.hhHeadline)
                     .foregroundStyle(.accent)

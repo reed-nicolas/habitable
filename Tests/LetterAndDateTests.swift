@@ -7,7 +7,9 @@ struct LetterComposerTests {
     let today = CalendarDate(year: 2026, month: 12, day: 5)
 
     private func makeLetter() -> Letter {
-        composer.makeLetter(from: DemoLaunch.fixtureDetails, reportId: nil, now: today.date, today: today)
+        var details = DemoLaunch.fixtureDetails
+        details.unit = "3"
+        return composer.makeLetter(from: details, reportId: nil, now: today.date, today: today)
     }
 
     @Test func defaults() {

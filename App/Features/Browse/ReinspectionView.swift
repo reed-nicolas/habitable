@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// S23 Reinspection requested: the reason and what happens next. Neutral, never alarming.
+/// S23 Commission reinspection requested: the reason and what happens next. Neutral, never alarming.
 struct ReinspectionView: View {
     let buildingID: String
     @Environment(AppModel.self) private var model
@@ -51,7 +51,7 @@ struct ReinspectionView: View {
                 .accessibilityIdentifier("reinspection.list")
             }
         }
-        .navigationTitle("Reinspection requested")
+        .navigationTitle("Commission reinspection requested")
         .navigationBarTitleDisplayMode(.inline)
     }
 

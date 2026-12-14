@@ -137,7 +137,7 @@ struct AppModelTests {
         let report = Report(id: UUID(), reportedAt: .now, details: DemoLaunch.fixtureDetails, attachments: [])
         try await model.add(report)
         model.openMyItem(.report(report.id))
-        model.myReportsPath = [.cityRequest(reportID: report.id)]
+        model.myReportsPath = [.cityRequest(details: report.details)]
         model.homePath = [.about, .report(id: report.id)]
 
         try await model.deleteReport(report.id)

@@ -126,7 +126,6 @@ private struct FooterLinks: View {
     let building: Building
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
-    @State private var showsNoMail = false
 
     var body: some View {
         VStack(spacing: Design.Space.xxs) {
@@ -135,7 +134,7 @@ private struct FooterLinks: View {
                 .accessibilityIdentifier("building.landlords")
             if let url = model.catalog.contact.mailURL(for: "recordCorrection", building: building) {
                 Button("Report a mistake in this record") {
-                    openURL(url) { accepted in showsNoMail = !accepted }
+                    openURL(url)
                 }
                 .frame(minHeight: Design.Size.minHit)
                 .accessibilityIdentifier("building.recordCorrection")
@@ -145,6 +144,5 @@ private struct FooterLinks: View {
         .foregroundStyle(.accent)
         .frame(maxWidth: .infinity)
         .padding(.top, Design.Space.m)
-        .mailFallbackAlert(isPresented: $showsNoMail, address: model.catalog.contact.email)
     }
 }

@@ -29,7 +29,7 @@ struct HomeView: View {
                     .homeRowPadding()
                     CardDivider()
                     InfoLinkRow(
-                        title: "About and contact", detail: "The proposal, credits, and contact",
+                        title: "About and contact", detail: "Credits and contact",
                         systemImage: "info.circle", route: .about, id: "home.about"
                     )
                     .homeRowPadding()

@@ -44,12 +44,12 @@ struct BrowseTextTests {
     @Test func findingStatusLines() throws {
         let building = try #require(TestCatalog.catalog.building("larkspur-house"))
         let heater = try #require(building.finding("larkspur-house-2026-10-heater")).finding
-        #expect(heater.fullStatus == "Corrected Oct 30, 2026 · verified by inspector")
+        #expect(heater.fullStatus == "Corrected Oct 30, 2026 · verified by a Commission inspector")
         #expect(heater.shortStatus == "Corrected Oct 30, 2026 · verified")
         let noHeat = try #require(building.finding("larkspur-house-2024-11-no-heat")).finding
-        #expect(noHeat.fullStatus.hasSuffix("· verified by City reinspection"))
+        #expect(noHeat.fullStatus.hasSuffix("· verified at a City follow-up visit"))
         let leak = try #require(building.finding("larkspur-house-2026-11-leak"))
-        #expect(leak.finding.statusAndLocation == "Open · Unit 5")
+        #expect(leak.finding.statusAndLocation == "Open · In a unit")
         #expect(leak.finding.codeLine == "May relate to Civil Code § 1941.1(a)(2)")
         #expect(leak.inspection.groupTitle == "City complaint inspection, Nov 2026")
     }
@@ -62,7 +62,7 @@ struct BrowseTextTests {
         #expect(leak.statusText == "Open")
         #expect(leak.verificationText == "City-verified")
         let resolved = try #require(entries.first { $0.id == "larkspur-house-h6" })
-        #expect(resolved.statusText == "Resolved · City verified the fix")
+        #expect(resolved.statusText == "Resolved · tenant confirmed")
     }
 
     @Test func serialListUsesTheSerialComma() {
@@ -104,5 +104,22 @@ struct BrowseStateTests {
         #expect(model.searchMatches("Zinnia").isEmpty)
         model.neighborhoodFilter = []
         #expect(model.browseResults(search: "northside").map(\.id) == ["pine-hollow", "wren-court", "toyon-house", "ceanothus-flats", "bluebell-flats"])
+    }
+
+    @Test func smallBuildingGroupsReportsBySeason() throws {
+        let assessment = try TestCatalog.larkspur { building in
+            building["unitsTotal"] = 6
+            var history = building["publicHistory"] as! [[String: Any]]
+            let index = history.firstIndex { $0["id"] as? String == "larkspur-house-h6" }!
+            history[index]["category"] = "heating"
+            history[index]["month"] = "2025-12"
+            history[index]["reportedOn"] = "2025-12-10"
+            history[index]["resolvedOn"] = "2025-12-20"
+            building["publicHistory"] = history
+        }
+        #expect(assessment.isSmallBuilding)
+        #expect(assessment.historyGroups.map(\.title) == ["Heating · Fall 2026", "Heating · Winter 2025 to 2026"])
+        #expect(assessment.historyGroups.map(\.countLine) == ["3 reports · 1 resolved", "2 reports · 2 resolved"])
+        #expect(assessment.summaryLine == nil, "a summary window that crosses the season groups could date one report")
     }
 }

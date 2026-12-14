@@ -47,7 +47,9 @@ struct WhatHappensNextView: View {
         VStack(alignment: .leading, spacing: Design.Space.s) {
             SectionHeader("If it isn't fixed")
             SecondaryButton("Prepare a City inspection request", systemImage: "checklist") {
-                flow.path.append(AppRoute.cityRequest(reportID: reportID))
+                if let report = model.report(reportID) {
+                    flow.path.append(AppRoute.cityRequest(details: report.details))
+                }
             }
             .accessibilityIdentifier("report.cityRequest")
             if let report = model.report(reportID), !model.letters.contains(where: { $0.reportId == reportID }) {

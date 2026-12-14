@@ -45,6 +45,10 @@ struct BrowseView: View {
                 .appRouteDestinations()
             }
         }
+        // On iPhone a pin's building stays selected after Back, and the List would open it again as it appears.
+        .onChange(of: model.browseMode) {
+            if sizeClass == .compact { model.browseSelection = nil }
+        }
     }
 }
 

@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// R3 The report, or in letter mode the details for a letter.
+/// R3 The report, or the details for a letter or a City inspection request.
 struct ReportFormView: View {
     enum Mode: Hashable {
-        case report, letter
+        case report, letter, city
     }
 
     let mode: Mode
@@ -96,10 +96,18 @@ struct ReportFormView: View {
         .scrollDismissesKeyboard(.interactively)
         .disabled(flow.isSending)
         .navigationBarBackButtonHidden(flow.isSending)
-        .navigationTitle(mode == .report ? "Report" : "Letter details")
+        .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .reportFlowCancel()
         .accessibilityIdentifier("report.form")
+    }
+
+    private var title: String {
+        switch mode {
+        case .report: "Report"
+        case .letter: "Letter details"
+        case .city: "City request details"
+        }
     }
 
     private func sendButton(isComplete: Bool) -> some View {
@@ -114,6 +122,13 @@ struct ReportFormView: View {
                     Task { await flow.writeLetter(using: model) }
                 }
                 .accessibilityIdentifier("report.makeLetter")
+            case .city:
+                PrimaryButton("Prepare request", systemImage: "checklist") {
+                    if let details = flow.draft.details(catalog: model.catalog, today: model.today) {
+                        flow.path.append(AppRoute.cityRequest(details: details))
+                    }
+                }
+                .accessibilityIdentifier("report.makeCityRequest")
             }
             if !isComplete {
                 footnote("Choose your building and add a short description to continue.")

@@ -20,7 +20,7 @@ enum PartialReason: Equatable, Sendable {
         switch self {
         case .lowCoverage(let percent): "\(percent)% of checks assessed. A full grade needs 80%."
         case .missingCritical: "Some critical checks weren't assessed."
-        case .noCommonAreas: "A full grade needs the common areas inspected."
+        case .noCommonAreas: "A full grade needs the common areas inspected, which requires the owner's permission."
         case .stale(true): "This inspection is more than 18 months old. Its grade stays in the inspection history."
         case .stale(false): "This inspection is more than 18 months old."
         case .cityOnly: "Only a City inspection is on record. City inspections check the housing code and never produce a grade."
@@ -67,6 +67,12 @@ enum InspectionResult: Equatable, Sendable {
         case .city(let count): "No grade (City visit) · \(count) findings"
         case .ownerChecklist: "No grade"
         }
+    }
+
+    /// "Grade B, 85 out of 100"; other results read as shown.
+    var accessibilityText: String {
+        if case .graded(let grade, let score) = self { return "Grade \(grade.rawValue), \(score) out of 100" }
+        return text
     }
 }
 
@@ -213,6 +219,11 @@ struct BuildingAssessment: Sendable, Identifiable {
     var displayedScore: Int? { state == .graded ? evaluation?.displayedScore : nil }
     var isCityOnly: Bool { state == .partial && anchor == nil }
 
+    /// "City complaint inspection, Nov 2026" when the top finding comes from a City inspection.
+    var topFindingSource: String? {
+        topFinding.flatMap { $0.inspection.basis.isCity ? $0.inspection.groupTitle : nil }
+    }
+
     /// The grading inspection's first critical finding, behind the cap.
     var capFinding: Finding? {
         capped ? basis?.findings.first { $0.severity == .critical } : nil
@@ -282,9 +293,9 @@ struct BuildingAssessment: Sendable, Identifiable {
         return requested
     }
 
-    /// "Reinspection requested · Dec 2"
+    /// "Commission reinspection requested · Dec 2"
     var reinspectionLine: String? {
-        reinspectionRequestedOn.map { "Reinspection requested · " + DisplayFormat.day($0, omittingYear: snapshotDate.year) }
+        reinspectionRequestedOn.map { "Commission reinspection requested · " + DisplayFormat.day($0, omittingYear: snapshotDate.year) }
     }
 
     /// The grading inspection's findings in data spec 7.4 order.
@@ -345,8 +356,21 @@ struct BuildingAssessment: Sendable, Identifiable {
             .sorted { $0.reportedOn != $1.reportedOn ? $0.reportedOn > $1.reportedOn : $0.id < $1.id }
     }
 
+    /// Buildings under 8 units, where a single dated report could identify the tenant.
+    var isSmallBuilding: Bool { building.unitsTotal < 8 }
+
+    /// Small buildings show reports grouped by season and type; a lone report is held until a second one arrives.
+    var historyGroups: [HistoryGroup] {
+        Dictionary(grouping: visibleHistory) { HistoryGroup.Key(category: $0.category, season: Season($0.month)) }
+            .filter { $0.value.count >= 2 }
+            .map { HistoryGroup(key: $0.key, entries: $0.value) }
+            .sorted { $0.key.season != $1.key.season ? $0.key.season > $1.key.season : $0.key.category.rawValue < $1.key.category.rawValue }
+    }
+
     /// Data spec 7.7: "This winter: 4 reports · 1 resolved"
     var summaryLine: String? {
+        // Its window doesn't follow the season groups, so in a small building it could date a single report.
+        guard !isSmallBuilding else { return nil }
         let (start, label): (CalendarDate, String) = switch snapshotDate.month {
         case 11...: (CalendarDate(year: snapshotDate.year, month: 11, day: 1), "This winter")
         case ...3: (CalendarDate(year: snapshotDate.year - 1, month: 11, day: 1), "This winter")
@@ -356,6 +380,48 @@ struct BuildingAssessment: Sendable, Identifiable {
         guard counted.count >= 3 else { return nil }
         let resolved = counted.count { $0.status == .resolved }
         return "\(label): \(counted.count) reports · \(resolved) resolved"
+    }
+}
+
+/// A season of the year; winter runs December to February and takes the year of its December.
+struct Season: Hashable, Comparable, Sendable {
+    let year: Int
+    /// 0 spring, 1 summer, 2 fall, 3 winter.
+    let index: Int
+
+    init(_ month: YearMonth) {
+        index = (month.month + 9) % 12 / 3
+        year = month.month <= 2 ? month.year - 1 : month.year
+    }
+
+    /// "Fall 2026", "Winter 2026 to 2027"
+    var name: String {
+        index == 3 ? "Winter \(year) to \(year + 1)" : "\(["Spring", "Summer", "Fall"][index]) \(year)"
+    }
+
+    static func < (lhs: Season, rhs: Season) -> Bool {
+        (lhs.year, lhs.index) < (rhs.year, rhs.index)
+    }
+}
+
+/// Small-building reports of one type in one season.
+struct HistoryGroup: Sendable, Identifiable {
+    struct Key: Hashable, Sendable {
+        let category: IssueCategory
+        let season: Season
+    }
+
+    let key: Key
+    let entries: [HistoryEntry]
+
+    var id: Key { key }
+
+    /// "Heating · Fall 2026"
+    var title: String { "\(key.category.displayName) · \(key.season.name)" }
+
+    /// "2 reports · 1 resolved"
+    var countLine: String {
+        "\(entries.count) reports · \(entries.count { $0.status == .resolved }) resolved"
     }
 }
 

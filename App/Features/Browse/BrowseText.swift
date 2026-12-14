@@ -61,7 +61,7 @@ extension Finding {
         switch status {
         case .open: return "Open"
         case .correctedVerified:
-            return "Corrected \(day) · verified by \(verifiedBy == .cityReinspection ? "City reinspection" : "inspector")"
+            return "Corrected \(day) · verified \(verifiedBy == .cityReinspection ? "at a City follow-up visit" : "by a Commission inspector")"
         case .ownerReportsFixed: return "Owner reports fixed \(day) · not yet verified"
         }
     }
@@ -88,9 +88,9 @@ extension Finding {
 }
 
 extension Inspection {
-    /// The kind inside a sentence: "a voluntary inspection", "a City complaint inspection".
+    /// The kind inside a sentence: "owner-requested Housing Commission inspection", "City complaint inspection".
     var kindInSentence: String {
-        basis == .voluntary ? "voluntary inspection" : basis.kindName
+        basis == .voluntary ? "owner-requested Housing Commission inspection" : basis.kindName
     }
 
     /// "City complaint inspection, Nov 2026"

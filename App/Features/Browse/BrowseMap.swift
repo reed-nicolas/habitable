@@ -36,15 +36,6 @@ struct BrowseMap: View {
             }
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
-        .safeAreaInset(edge: .top, spacing: 0) {
-            Text("Pins show the street, not the exact building.")
-                .font(.hhFootnote)
-                .foregroundStyle(.inkSecondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, Design.Space.m)
-                .padding(.vertical, Design.Space.xs)
-                .background(.plainBackground)
-        }
         .accessibilityIdentifier("browse.map")
         .overlay {
             if results.isEmpty {

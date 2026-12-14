@@ -13,7 +13,7 @@ struct ContactMailTests {
     @Test func inspectionRequestNamesTheBuilding() {
         let url = contact.mailURL(for: "inspectionRequest", building: TestCatalog.catalog.building("larkspur-house"))
         #expect(url?.scheme == "mailto")
-        #expect(url?.absoluteString.hasPrefix("mailto:contact@habitable.example?") == true)
+        #expect(url?.absoluteString.hasPrefix("mailto:habitable@asuc.org?") == true)
         let fields = query(url)
         #expect(fields["subject"] == "[Inspection request] Larkspur House")
         #expect(fields["body"]?.hasPrefix("Building: Larkspur House, Haste St\n") == true)

@@ -93,7 +93,6 @@
 		EFC8ADC4BB2A371B3DDE8629 /* DemoLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433B3C67F5222D92471B0A96 /* DemoLaunch.swift */; };
 		F1586912270A0126EAF96DDD /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACA36476B011686BD90586A /* Colors.swift */; };
 		F35D2730664518756BD4B524 /* ValueForRentSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14121090F82326767E77FDF8 /* ValueForRentSection.swift */; };
-		F380B3D4213A6CFEFA5951F0 /* MailFallback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7578C1D91CA0663E15E56239 /* MailFallback.swift */; };
 		F478C6343D7AD44BC67DABD4 /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 983797E574EE8F53C793AF42 /* CompareView.swift */; };
 		F71A76C1E5FD3E9C37A26B8C /* RouteDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FC3764F877ABAD91F2DA68 /* RouteDestination.swift */; };
 		FAA1925D42C4E628CCF3A0C3 /* LandlordsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 752AB7A1E384ACB083432D82 /* LandlordsView.swift */; };
@@ -163,7 +162,6 @@
 		6FAF469203DDB8823034792C /* WhatHappensNextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatHappensNextView.swift; sourceTree = "<group>"; };
 		736E4FF9983AD9BDB01B00CA /* RecordSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSections.swift; sourceTree = "<group>"; };
 		752AB7A1E384ACB083432D82 /* LandlordsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandlordsView.swift; sourceTree = "<group>"; };
-		7578C1D91CA0663E15E56239 /* MailFallback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailFallback.swift; sourceTree = "<group>"; };
 		7D1B76BA805B0EF2E61AA09C /* ReportPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPhotos.swift; sourceTree = "<group>"; };
 		8448CD2EBDF9EDCCBF4040DB /* BrowseMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseMap.swift; sourceTree = "<group>"; };
 		84C26C3FBE32858D73CC997A /* GradeCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradeCalculator.swift; sourceTree = "<group>"; };
@@ -428,7 +426,6 @@
 				ED44AF85906B35B615262760 /* Glyphs.swift */,
 				48728FF0536423C12B93B225 /* GradeBadge.swift */,
 				ADC0CDB697E4B1C9B0CD7EC9 /* IssueCategorySymbol.swift */,
-				7578C1D91CA0663E15E56239 /* MailFallback.swift */,
 				B8964B9DE1E547EAF6979E0A /* NumberedStep.swift */,
 				C20AED7D0621025CE039F6CD /* PhoneLink.swift */,
 				A8A637498F6E49BF7BDA0E5E /* PrimaryButton.swift */,
@@ -626,7 +623,6 @@
 				FAA1925D42C4E628CCF3A0C3 /* LandlordsView.swift in Sources */,
 				45636A06499FD2A062FAB7A0 /* LetterComposer.swift in Sources */,
 				3CC55A6983930C095256BF82 /* LetterView.swift in Sources */,
-				F380B3D4213A6CFEFA5951F0 /* MailFallback.swift in Sources */,
 				2A283795CD7B79AC57ADE21E /* MyReportsView.swift in Sources */,
 				87324569F4A66CDD5BA53872 /* NumberedStep.swift in Sources */,
 				91F9AA6BE2CDCC57C1E6B733 /* PhoneLink.swift in Sources */,
