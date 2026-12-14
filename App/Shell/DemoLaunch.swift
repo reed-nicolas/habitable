@@ -81,7 +81,7 @@ struct DemoLaunch {
     static var fixtureDetails: IssueDetails {
         IssueDetails(
             building: .catalog(buildingId: fixtureBuildingID),
-            unit: "3",
+            unit: nil,
             problemId: "noHeat",
             issueCategory: .heating,
             urgencyTier: .urgent,
@@ -108,7 +108,7 @@ struct DemoLaunch {
             id: Self.letterID, from: Self.fixtureDetails, reportId: Self.reportID, now: reportedOn.date, today: reportedOn
         )
         letter.tenantName = "Jordan Lee"
-        letter.tenantAddress = "2420 Haste St, Unit 3"
+        letter.tenantAddress = "2420 Haste St"
         letter.refreshSuggestedText(using: composer)
         file.reports.removeAll { $0.id == Self.reportID }
         file.letters.removeAll { $0.id == Self.letterID }
@@ -164,9 +164,9 @@ private struct DemoRouter {
             guard let id = parts.at(1).flatMap(UUID.init), model.letter(id) != nil else { return unknown(parts.at(1), tab: .myReports) }
             model.openMyItem(.letter(id))
         case "cityRequest":
-            guard let id = parts.at(1).flatMap(UUID.init), model.report(id) != nil else { return unknown(parts.at(1), tab: .myReports) }
+            guard let id = parts.at(1).flatMap(UUID.init), let report = model.report(id) else { return unknown(parts.at(1), tab: .myReports) }
             model.openMyItem(.report(id))
-            model.myReportsPath = [.cityRequest(reportID: id)]
+            model.myReportsPath = [.cityRequest(details: report.details)]
         default:
             unknown(route, tab: .home)
         }

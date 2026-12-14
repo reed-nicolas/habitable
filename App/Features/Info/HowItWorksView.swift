@@ -72,7 +72,7 @@ private struct GradeRulesSection: View {
                 Text("Missing air conditioning or an air purifier is never critical on its own.")
             }
             InfoBlock("Two kinds of inspection", headingID: "ratings.inspectionKinds") {
-                Text("Grades come only from Housing Commission inspections. An inspector hired by the Housing Commission scores every check in the six categories, in selected units and common areas, using the app's published checklist. An owner can also ask for one; that's a voluntary inspection. When an inspection meets the grading rules, its grade replaces the old one right away. City inspections check the Berkeley Housing Code and never set a grade. Under its rental safety program, the City randomly inspects selected units, common areas, and the property exterior. It also inspects when a tenant asks it to check a problem. It investigates the reported conditions and may inspect other relevant areas. If it finds violations, it gives written notice, sets a correction deadline, and reinspects. If it finds none, it issues a Certificate of Compliance. City findings show beside the grade as official code findings, under “Since the last grade.”")
+                Text("Grades come only from Housing Commission inspections. An inspector hired by the Housing Commission scores every check in the six categories, in selected units and common areas, using the app's published checklist. An owner can also ask for one, shown as “Housing Commission inspection, owner requested.” When an inspection meets the grading rules, its grade replaces the old one right away. City inspections check the Berkeley Housing Code and never set a grade. Under its rental safety program, the City randomly inspects selected units, common areas, and the property exterior. It also inspects when a tenant asks it to check a problem. It investigates the reported conditions and may inspect other relevant areas. If it finds violations, it gives written notice, sets a correction deadline, and returns for a follow-up visit. If it finds none, it issues a Certificate of Compliance. City findings show beside the grade as official code findings, under “Since the last grade.”")
             }
             InfoBlock("When we don't give a grade") {
                 VStack(alignment: .leading, spacing: Design.Space.s) {
@@ -85,8 +85,8 @@ private struct GradeRulesSection: View {
                 .card()
                 Text("An open critical finding always shows on the grade card, whatever the state, until an inspection verifies the fix.")
             }
-            InfoBlock("When we ask for a reinspection", headingID: "ratings.reinspection") {
-                Text("The Housing Commission asks for a new full inspection when, since the last grade, a building gets 3 or more reports in one category from at least 2 different units, 2 or more City inspections that find problems, or a City inspection that finds a critical problem. The building page then shows “Reinspection requested” with the date.")
+            InfoBlock("When the Commission reinspects", headingID: "ratings.reinspection") {
+                Text("The Housing Commission sends its inspector back for a new full inspection when, since the last grade, a building gets 3 or more reports in one category from at least 2 different units, 2 or more City inspections that find problems, or a City inspection that finds a critical problem. The building page then shows “Commission reinspection requested” with the date.")
                 Text("Student reports never change the grade.")
                     .fontWeight(.bold)
             }

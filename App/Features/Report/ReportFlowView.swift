@@ -197,9 +197,19 @@ final class ReportFlow {
         return letter
     }
 
-    /// A letter written earlier in this flow belongs to the report sent for the same problem and place.
+    /// A letter written earlier about the same problem, place, and start date, in this flow or before it, belongs to the report.
+    /// "Something else" can cover different problems at one address, so only this flow's own letter links for it.
     private func linkDraftLetter(to report: Report, model: AppModel) async {
-        guard var letter = draftLetter(for: report.details, model: model) else { return }
+        let details = report.details
+        let earlier = model.letters
+            .filter {
+                details.problemId != "other"
+                    && $0.reportId == nil && $0.details.problemId == details.problemId
+                    && $0.details.startedOn == details.startedOn
+                    && $0.details.building == details.building && $0.details.unit == details.unit
+            }
+            .max { $0.updatedAt < $1.updatedAt }
+        guard var letter = draftLetter(for: details, model: model) ?? earlier else { return }
         letter.reportId = report.id
         do {
             try await model.update(letter)

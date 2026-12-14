@@ -18,7 +18,7 @@ enum AppRoute: Hashable {
     case reinspection(buildingID: String)
     case report(id: UUID)
     case letter(id: UUID)
-    case cityRequest(reportID: UUID)
+    case cityRequest(details: IssueDetails)
 
     enum RatingsSection: Hashable {
         case value

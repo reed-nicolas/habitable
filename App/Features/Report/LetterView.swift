@@ -48,11 +48,6 @@ private struct LetterEditor: View {
                     .textContentType(.streetAddressLine1)
             } header: {
                 SectionHeader("Details")
-            } footer: {
-                if case .catalog = letter.details.building {
-                    Text("Add your street number. Addresses in this app show only the street.")
-                        .foregroundStyle(.inkSecondary)
-                }
             }
 
             Section {
@@ -123,8 +118,33 @@ private struct LetterEditor: View {
         }
     }
 
+    /// What the letter still needs before it's sent: the student's name and, for catalog streets, the street number.
+    private var missingDetails: [String] {
+        var missing: [String] = []
+        // After a hand edit the text stops following Details, so only the text itself can show what's missing.
+        if letter.textEdited {
+            if letter.text.contains("[Your name]") { missing.append("your name") }
+            return missing
+        }
+        if letter.tenantName.trimmingCharacters(in: .whitespaces).isEmpty {
+            missing.append("your name")
+        }
+        if case .catalog = letter.details.building, letter.tenantAddress.first?.isNumber != true {
+            missing.append("your street number")
+        }
+        return missing
+    }
+
     private var actionBar: some View {
         VStack(spacing: Design.Space.xs) {
+            if !missingDetails.isEmpty {
+                Label("Add \(serialList(missingDetails)) before you send this letter.", systemImage: "exclamationmark.circle.fill")
+                    .labelStyle(.tight)
+                    .font(.hhFootnote.weight(.semibold))
+                    .foregroundStyle(.ink)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("letter.missingDetails")
+            }
             if typeSize.isAccessibilitySize {
                 // The viewer shows the content as drawn, so it is given the titles the icon-only buttons hide.
                 HStack(spacing: Design.Space.s) {

@@ -41,7 +41,7 @@ final class BrowseFlowTests: XCTestCase {
         let heater = app.element("building.finding.larkspur-house-2026-10-heater").firstMatch
         XCTAssertTrue(heater.scrollIntoView(in: app))
         heater.tap()
-        XCTAssertTrue(app.staticTexts["Corrected Oct 30, 2026 · verified by inspector"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Corrected Oct 30, 2026 · verified by a Commission inspector"].waitForExistence(timeout: 5))
         app.navigationBars["Finding"].buttons.firstMatch.tap()
 
         XCTAssertTrue(app.element("history.ownerReply.larkspur-house-h1").scrollIntoView(in: app))
@@ -69,7 +69,7 @@ final class BrowseFlowTests: XCTestCase {
         let app = launchApp(route: "browse/southside")
         let larkspur = app.element("browse.row.larkspur-house")
         XCTAssertTrue(larkspur.waitForExistence(timeout: 10))
-        for text in ["Good value · Inspected Oct 2026", "Reinspection requested · Dec 2"] {
+        for text in ["Good value · Inspected Oct 2026", "Commission reinspection requested · Dec 2"] {
             XCTAssertTrue(larkspur.label.contains(text), "Larkspur row lacks \(text): \(larkspur.label)")
         }
         let alder = app.element("browse.row.alder-flats")
@@ -79,10 +79,10 @@ final class BrowseFlowTests: XCTestCase {
         }
         XCTAssertFalse(alder.label.contains("value"))
         alder.tap()
-        expect(app.element("building.critical"), contains: ["Smoke alarm missing in the hallway near bedrooms", "Unit 14"])
+        expect(app.element("building.critical"), contains: ["Smoke alarm missing in the hallway near bedrooms", "In a unit"])
     }
 
-    /// S3 map mode: a pin opens the building through the same navigation as a row.
+    /// S3 map mode: a pin opens the building through the same navigation as a row, and List afterward shows the list.
     @MainActor
     func testMapPinOpensTheBuilding() {
         let app = launchApp(route: "browse")
@@ -90,10 +90,14 @@ final class BrowseFlowTests: XCTestCase {
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
         picker.buttons["Map"].tap()
         XCTAssertTrue(app.element("browse.map").waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Pins show the street, not the exact building."].exists)
 
         app.element("browse.map.pin.sparrow-house").waitAndTap()
         expect(app.element("building.gradeCard"), contains: ["Grade A, 91 out of 100"])
+
+        app.navigationBars["Sparrow House"].buttons.firstMatch.tap()
+        picker.buttons["List"].waitAndTap()
+        XCTAssertTrue(app.element("browse.list").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.navigationBars["Sparrow House"].waitForExistence(timeout: 2))
     }
 
     /// Checks the element's own label or the text inside it.

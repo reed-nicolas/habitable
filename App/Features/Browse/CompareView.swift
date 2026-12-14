@@ -91,10 +91,6 @@ private struct CompareTable: View {
                         stackedSection(item)
                     }
                 }
-                Text("Climate readiness counts toward the grade through the Smoke and heat readiness category. Student reports never change the grade.")
-                    .font(.hhFootnote)
-                    .foregroundStyle(.inkSecondary)
-                    .padding(.horizontal, Design.Space.xxs)
             }
             .padding(.horizontal, Design.Space.m)
             .padding(.bottom, Design.Space.l)
@@ -132,6 +128,10 @@ private struct CompareTable: View {
                     HStack(alignment: .top, spacing: Design.Space.s) {
                         ForEach(items) { item in
                             CompareCell(attribute: attribute, assessment: item, grading: model.catalog.grading)
+                                .accessibilityLabel { label in
+                                    Text(item.building.name)
+                                    label
+                                }
                                 .frame(width: columnWidth, alignment: .topLeading)
                         }
                     }
@@ -266,6 +266,9 @@ private struct CompareCell: View {
                 if let anchor = assessment.anchor {
                     primary(DisplayFormat.month(anchor.inspectedOn.yearMonth))
                     secondary(anchor.basis.kindName)
+                } else if let basis = assessment.basis {
+                    primary(DisplayFormat.month(basis.inspectedOn.yearMonth))
+                    secondary("\(basis.basis.kindName), no Commission grade")
                 } else {
                     primary("No full inspection")
                 }
@@ -295,6 +298,9 @@ private struct CompareCell: View {
                     primary(assessment.stateText)
                 } else {
                     primary(assessment.topFinding?.finding.title ?? "No open findings")
+                    if let source = assessment.topFindingSource {
+                        secondary(source)
+                    }
                 }
             case .rentControl:
                 primary(assessment.building.rentControl.name)

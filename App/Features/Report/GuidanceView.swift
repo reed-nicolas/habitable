@@ -20,6 +20,7 @@ struct GuidanceView: View {
                 UrgencyCard(problem: problem, tier: tier)
                 tellLandlord
                 whenToReport
+                askCity
             }
             .padding(Design.Space.m)
             .frame(maxWidth: Design.Size.readingWidth)
@@ -58,6 +59,21 @@ struct GuidanceView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("report.whenToReport")
+    }
+
+    private var askCity: some View {
+        VStack(alignment: .leading, spacing: Design.Space.s) {
+            SectionHeader("Ask the City to inspect")
+            Text("If your landlord doesn't fix a housing code problem, you can ask the City for an inspection. You don't need to send a report here first.")
+                .font(.hhSubheadline)
+                .foregroundStyle(.ink)
+            SecondaryButton("Prepare a City inspection request", systemImage: "checklist") {
+                flow.path.append(ReportFlow.Step.form(.city))
+            }
+            .accessibilityIdentifier("report.guidanceCityRequest")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("report.askCity")
     }
 
     private func continueBar(isEmergency: Bool) -> some View {

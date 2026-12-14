@@ -4,12 +4,16 @@ import Testing
 
 struct CityRequestSummaryTests {
     @Test func larkspurFixture() {
-        #expect(CityRequestSummary.text(for: DemoLaunch.fixtureDetails, catalog: TestCatalog.catalog) == """
-        Address: Larkspur House, Haste St, Unit 3, Berkeley, CA
+        var details = DemoLaunch.fixtureDetails
+        details.unit = "3"
+        #expect(CityRequestSummary.text(for: details, streetNumber: " 2420 ", catalog: TestCatalog.catalog) == """
+        Address: 2420 Haste St (Larkspur House), Unit 3, Berkeley, CA
         Problem: No heat
+        Details: The wall heater stopped working Sunday night. The bedroom is 58°F in the morning.
         Noticed: November 30, 2026
         Landlord told: December 1, 2026, in person or by phone
         """)
+        #expect(CityRequestSummary.text(for: details, catalog: TestCatalog.catalog).hasPrefix("Address: [Street number] Haste St (Larkspur House), Unit 3"))
     }
 
     @Test func manualAddressWithoutUnitOrContact() {

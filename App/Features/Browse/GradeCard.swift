@@ -141,6 +141,11 @@ struct GradeCard: View {
                             Text(top.finding.statusAndLocation)
                                 .font(.hhFootnote)
                                 .foregroundStyle(.inkSecondary)
+                            if let source = assessment.topFindingSource {
+                                Text(source)
+                                    .font(.hhFootnote)
+                                    .foregroundStyle(.inkSecondary)
+                            }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         Chevron()
@@ -160,7 +165,7 @@ struct GradeCard: View {
     }
 }
 
-/// "Reinspection requested · Dec 2", neutral, opening S23.
+/// "Commission reinspection requested · Dec 2", neutral, opening S23.
 private struct ReinspectionLink: View {
     let buildingID: String
     let line: String
@@ -209,7 +214,7 @@ private struct CriticalCallout: View {
                         .font(.hhFootnote)
                         .foregroundStyle(.inkSecondary)
                     if located.inspection.id != gradingInspectionID {
-                        Text("Found at a \(located.inspection.kindInSentence), \(DisplayFormat.month(located.inspection.inspectedOn.yearMonth))")
+                        Text("Found at the \(located.inspection.kindInSentence) of \(DisplayFormat.month(located.inspection.inspectedOn.yearMonth))")
                             .font(.hhFootnote)
                             .foregroundStyle(.inkSecondary)
                     }

@@ -21,7 +21,7 @@ struct ValueForRentSection: View {
                 }
                 .padding(.top, Design.Space.xs)
             } label: {
-                Text("Why a good grade shouldn't mean higher rent")
+                Text("Can rent go up after a good grade?")
                     .font(.hhHeadline)
                     .foregroundStyle(.ink)
                     .multilineTextAlignment(.leading)

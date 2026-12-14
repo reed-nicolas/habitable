@@ -29,18 +29,57 @@ struct StudentHistorySection: View {
                     .padding(.bottom, Design.Space.xs)
                     .accessibilityIdentifier("building.summaryLine")
             }
-            let entries = assessment.visibleHistory
-            if entries.isEmpty {
-                Text("No reports yet.")
-                    .font(.hhSubheadline)
-                    .foregroundStyle(.inkSecondary)
-            }
-            ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
-                if index > 0 || assessment.summaryLine != nil { Divider().overlay(.hairline) }
-                HistoryRow(entry: entry, snapshotYear: assessment.snapshotDate.year)
+            if assessment.isSmallBuilding {
+                smallBuildingRows
+            } else {
+                let entries = assessment.visibleHistory
+                if entries.isEmpty {
+                    Text("No reports yet.")
+                        .font(.hhSubheadline)
+                        .foregroundStyle(.inkSecondary)
+                }
+                ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
+                    if index > 0 || assessment.summaryLine != nil { Divider().overlay(.hairline) }
+                    HistoryRow(entry: entry, snapshotYear: assessment.snapshotDate.year)
+                }
             }
         }
         .card()
+    }
+
+    @ViewBuilder private var smallBuildingRows: some View {
+        Text("This building has fewer than 8 units, so reports show grouped by season and type. A lone report is held until a second one arrives.")
+            .font(.hhFootnote)
+            .foregroundStyle(.inkSecondary)
+            .padding(.bottom, Design.Space.xs)
+            .accessibilityIdentifier("building.smallBuildingNote")
+        let groups = assessment.historyGroups
+        if groups.isEmpty {
+            Divider().overlay(.hairline)
+            Text("No reports to show yet.")
+                .font(.hhSubheadline)
+                .foregroundStyle(.inkSecondary)
+                .padding(.vertical, Design.Space.s)
+        }
+        ForEach(groups) { group in
+            Divider().overlay(.hairline)
+            HStack(alignment: .top, spacing: Design.Space.s) {
+                Image(systemName: group.key.category.symbolName)
+                    .foregroundStyle(.inkSecondary)
+                    .frame(width: Design.Space.l)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Design.Space.xs) {
+                    Text(group.title)
+                        .font(.hhHeadline)
+                        .foregroundStyle(.ink)
+                    Text(group.countLine)
+                        .font(.hhFootnote)
+                        .foregroundStyle(.inkSecondary)
+                }
+            }
+            .padding(.vertical, Design.Space.s)
+            .accessibilityElement(children: .combine)
+        }
     }
 }
 

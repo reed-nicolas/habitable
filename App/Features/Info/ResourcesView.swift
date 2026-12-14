@@ -8,7 +8,7 @@ struct ResourcesView: View {
         let catalog = model.catalog
         List {
             Section {
-                Text("If anyone is in danger, call 911 first. These offices help with repairs, rent, and health. They don't receive anything from this app.")
+                Text("If anyone is in danger, call 911 first. These offices help with repairs, rent, and health.")
                     .font(.hhSubheadline)
             }
             ForEach(catalog.resourceGroups) { group in

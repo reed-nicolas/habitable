@@ -25,7 +25,7 @@ private struct RouteDestination: View {
         case .reinspection(let buildingID): ReinspectionView(buildingID: buildingID)
         case .report(let id): ReportDetailView(reportID: id)
         case .letter(let id): LetterView(letterID: id)
-        case .cityRequest(let reportID): CityRequestView(reportID: reportID)
+        case .cityRequest(let details): CityRequestView(details: details)
         }
     }
 }

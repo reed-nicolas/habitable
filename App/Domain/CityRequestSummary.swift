@@ -2,15 +2,22 @@ import Foundation
 
 /// Data spec 9.5: the City inspection request summary, one fact per line.
 enum CityRequestSummary {
-    static func text(for details: IssueDetails, catalog: Catalog) -> String {
+    /// Catalog streets have no number, so the student's street number goes in front of the street.
+    static func text(for details: IssueDetails, streetNumber: String = "", catalog: Catalog) -> String {
         let landlordTold = switch (details.priorContact.kind, details.priorContact.date) {
         case (.verbal, let date?): "\(DisplayFormat.longDay(date)), in person or by phone"
         case (.written, let date?): "\(DisplayFormat.longDay(date)), in writing"
         default: "Not yet"
         }
+        let number = streetNumber.trimmingCharacters(in: .whitespaces)
+        let place = switch details.building {
+        case .catalog(let id): catalog.building(id).map { "\(number.isEmpty ? "[Street number]" : number) \($0.street) (\($0.name))" } ?? ""
+        case .manual(let street): street
+        }
         return [
-            "Address: \(catalog.withUnit(catalog.placeLine(details.building), details.unit)), Berkeley, CA",
+            "Address: \(catalog.withUnit(place, details.unit)), Berkeley, CA",
             "Problem: \(catalog.problem(details.problemId)?.title ?? "")",
+            "Details: \(details.description)",
             "Noticed: \(DisplayFormat.longDay(details.startedOn))",
             "Landlord told: \(landlordTold)",
         ].joined(separator: "\n")
