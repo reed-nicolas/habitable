@@ -4,7 +4,7 @@
   "snapshotDate": "2026-12-05",
   "isSample": true,
   "contact": {
-    "email": "contact@habitable.example",
+    "email": "habitable@asuc.org",
     "requests": [
       {
         "id": "question",
@@ -22,7 +22,7 @@
       },
       {
         "id": "inspectionRequest",
-        "label": "Request an inspection",
+        "label": "Request a Commission inspection",
         "subjectTag": "[Inspection request]",
         "includesBuilding": true,
         "body": "Building: {building}\nStreet address:\nNumber of units:\nAre you the owner or the manager?\nBest way to reach you (phone or email):\n\nFirst inspection, or a reinspection after a fix? If after a fix, what was fixed and when:\n"
@@ -112,9 +112,9 @@
         "hasCriticalChecks": true,
         "exampleChecks": [
           "Heat works and reaches 68°F",
-          "Windows and doors close and seal",
-          "Weatherstripping and drafts",
-          "Insulation on record"
+          "Windows and doors seal out drafts",
+          "Insulation on record",
+          "Electric heat pump"
         ],
         "criticalExamples": "No working heat, or unsafe gas venting.",
         "explainerIds": [
@@ -432,7 +432,7 @@
               "id": "larkspur-house-2026-11-leak",
               "category": "moldMoisture",
               "title": "Water dripping through the kitchen ceiling",
-              "location": "Unit 5",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -440,7 +440,7 @@
               "correctedOn": null,
               "verifiedBy": null,
               "healthImpact": "Ceilings and walls that stay wet can grow mold, which can irritate the airways and trigger asthma symptoms.",
-              "recordText": "Complaint inspection of one unit. Active leak from a drain line in the unit above; ceiling drywall wet over about 3 square feet. Notice issued to repair the leak and replace the damaged drywall. Reinspection scheduled.",
+              "recordText": "Complaint inspection of one unit. Active leak from a drain line in the unit above; ceiling drywall wet over about 3 square feet. Notice issued to repair the leak and replace the damaged drywall. City follow-up visit scheduled.",
               "codeRef": {
                 "sourceNumber": 1,
                 "law": "Civil Code",
@@ -526,7 +526,7 @@
               "id": "larkspur-house-2026-10-heater",
               "category": "energyHeating",
               "title": "Living room wall heater couldn't reach 68°F",
-              "location": "Unit 3",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -547,7 +547,7 @@
               "id": "larkspur-house-2026-10-mold",
               "category": "moldMoisture",
               "title": "Damp and mold spots on the bathroom ceiling",
-              "location": "Unit 7",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -649,7 +649,7 @@
               "category": "energyHeating",
               "title": "No working heat",
               "shortTitle": "no working heat",
-              "location": "Unit 3",
+              "location": "In a unit",
               "severity": "critical",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -657,7 +657,7 @@
               "correctedOn": "2024-11-26",
               "verifiedBy": "cityReinspection",
               "healthImpact": "Without heat, a home can stay cold for long periods, which is linked to breathing and heart problems.",
-              "recordText": "Heating appliance inoperable. Lack of adequate heating. Notice issued; heat restored and verified at reinspection.",
+              "recordText": "Heating appliance inoperable. Lack of adequate heating. Notice issued; heat restored and verified at a City follow-up visit.",
               "codeRef": {
                 "sourceNumber": 4,
                 "law": "Health and Safety Code",
@@ -734,8 +734,8 @@
           "month": "2026-03",
           "reportedOn": "2026-03-09",
           "status": "resolved",
-          "verification": "cityVerified",
-          "resolution": "cityVerifiedFix",
+          "verification": "tenantReported",
+          "resolution": "tenantConfirmed",
           "resolvedOn": "2026-03-28",
           "ownerReply": null
         },
@@ -745,8 +745,8 @@
           "month": "2026-01",
           "reportedOn": "2026-01-12",
           "status": "resolved",
-          "verification": "cityVerified",
-          "resolution": "cityVerifiedFix",
+          "verification": "tenantReported",
+          "resolution": "tenantConfirmed",
           "resolvedOn": "2026-02-20",
           "ownerReply": null
         }
@@ -812,7 +812,7 @@
           "inspectedOn": "2026-08-20",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-024",
+          "recordRef": "Housing Commission inspection VI-2026-024, owner requested",
           "scope": {
             "unitsInspected": 5,
             "commonAreas": true
@@ -1088,7 +1088,7 @@
               "category": "safety",
               "title": "Smoke alarm missing in the hallway near bedrooms",
               "shortTitle": "smoke alarm missing",
-              "location": "Unit 14",
+              "location": "In a unit",
               "severity": "critical",
               "readinessAspect": null,
               "status": "open",
@@ -1109,7 +1109,7 @@
               "id": "alder-flats-2026-11-mold",
               "category": "moldMoisture",
               "title": "Mold around a bedroom window frame",
-              "location": "Unit 9",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -1146,6 +1146,54 @@
                 "relation": "mayRelate"
               },
               "explainerId": "pests"
+            },
+            {
+              "id": "alder-flats-2026-11-bathroom-window",
+              "category": "energyHeating",
+              "title": "Bathroom window that does not close fully",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-11-17",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "A window that will not close lets cold air in and makes a room harder to keep warm.",
+              "recordText": "Bathroom window sash warped and did not close fully, leaving a gap at the top. Owner asked to repair.",
+              "codeRef": null,
+              "explainerId": "drafts-heating"
+            },
+            {
+              "id": "alder-flats-2026-11-cool-room",
+              "category": "smokeHeatReadiness",
+              "title": "No cool room for hot days",
+              "location": "Building-wide",
+              "severity": "readiness",
+              "readinessAspect": "heat",
+              "status": "open",
+              "observedOn": "2026-11-17",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Without a cool place to go, people can overheat during heat waves, which raises the risk of heat illness.",
+              "recordText": "Readiness check: no cooled room set aside for tenants and no heat-wave plan posted. The building also has no filtration plan for smoke days. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "extreme-heat"
+            },
+            {
+              "id": "alder-flats-2026-11-showerheads",
+              "category": "waterEfficiency",
+              "title": "Older high-flow showerheads",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-11-17",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "High-flow showerheads use more water and can take more energy to heat that water than water-saving models.",
+              "recordText": "Showerheads in two bathrooms were older high-flow models without a water-saving rating. Replacement with water-saving models recommended.",
+              "codeRef": null,
+              "explainerId": null
             }
           ]
         }
@@ -1157,7 +1205,7 @@
           "month": "2026-11",
           "reportedOn": "2026-11-10",
           "status": "open",
-          "verification": "cityVerified",
+          "verification": "tenantReported",
           "resolution": null,
           "resolvedOn": null,
           "ownerReply": null
@@ -1314,7 +1362,7 @@
               "id": "madrone-apartments-2026-06-mice",
               "category": "pests",
               "title": "Mouse droppings in the kitchens",
-              "location": "Units 6 and 15",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -1335,7 +1383,7 @@
               "id": "madrone-apartments-2026-06-mold",
               "category": "moldMoisture",
               "title": "Mold on bedroom window frames",
-              "location": "Units 3 and 18",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -1356,7 +1404,7 @@
               "id": "madrone-apartments-2026-06-sink",
               "category": "waterEfficiency",
               "title": "Leak under the kitchen sink",
-              "location": "Unit 11",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -1365,13 +1413,56 @@
               "verifiedBy": "inspector",
               "healthImpact": "A leak wastes water and can keep nearby surfaces damp, which can lead to mold.",
               "recordText": "Slow leak at the drain connection under the kitchen sink. At the follow-up visit, the connection was dry.",
-              "codeRef": {
-                "sourceNumber": 1,
-                "law": "Civil Code",
-                "section": "1941.1(a)(2)",
-                "relation": "mayRelate"
-              },
+              "codeRef": null,
               "explainerId": "water-leaks"
+            },
+            {
+              "id": "madrone-apartments-2026-06-outlet-plate",
+              "category": "safety",
+              "title": "Cover plate missing on a kitchen outlet",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "ownerReportsFixed",
+              "observedOn": "2026-06-09",
+              "correctedOn": "2026-06-24",
+              "verifiedBy": null,
+              "healthImpact": "An outlet without its cover plate leaves the outlet box open, which raises the risk of shock.",
+              "recordText": "Cover plate missing on a kitchen countertop outlet. The outlet worked, and no bare wires were visible. The owner later reported that a plate was installed.",
+              "codeRef": null,
+              "explainerId": null
+            },
+            {
+              "id": "madrone-apartments-2026-06-door-gaps",
+              "category": "energyHeating",
+              "title": "Gaps under the apartment entry doors",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-06-09",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Drafts can make a room harder to keep warm and let heat escape.",
+              "recordText": "Daylight visible under the entry doors of two studios. Door sweeps worn or missing. Owner asked to replace them.",
+              "codeRef": null,
+              "explainerId": "drafts-heating"
+            },
+            {
+              "id": "madrone-apartments-2026-06-shades",
+              "category": "smokeHeatReadiness",
+              "title": "South-facing windows without shades",
+              "location": "In 2 units",
+              "severity": "readiness",
+              "readinessAspect": "heat",
+              "status": "correctedVerified",
+              "observedOn": "2026-06-09",
+              "correctedOn": "2026-06-30",
+              "verifiedBy": "inspector",
+              "healthImpact": "Afternoon sun can make unshaded rooms hotter and raise the risk of heat illness.",
+              "recordText": "Readiness check: south-facing windows in two studios had no blinds or shades. At the follow-up visit, blinds had been installed. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "extreme-heat"
             }
           ]
         }
@@ -1405,8 +1496,8 @@
           "month": "2026-02",
           "reportedOn": "2026-02-10",
           "status": "resolved",
-          "verification": "cityVerified",
-          "resolution": "cityVerifiedFix",
+          "verification": "tenantReported",
+          "resolution": "tenantConfirmed",
           "resolvedOn": "2026-03-17",
           "ownerReply": null
         }
@@ -1429,7 +1520,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Poor value · Inspected Jun 2026",
         "rowLine": "none",
-        "topFindingId": "madrone-apartments-2026-06-mold",
+        "topFindingId": "madrone-apartments-2026-06-outlet-plate",
         "historyStates": {
           "madrone-apartments-2026-06": "graded:C:72"
         }
@@ -1541,7 +1632,7 @@
               "category": "safety",
               "title": "Carbon monoxide alarm missing near bedrooms",
               "shortTitle": "carbon monoxide alarm missing",
-              "location": "Unit 2",
+              "location": "In a unit",
               "severity": "critical",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -1557,6 +1648,54 @@
                 "relation": "mayRelate"
               },
               "explainerId": null
+            },
+            {
+              "id": "bayberry-court-2026-04-ceiling-stain",
+              "category": "moldMoisture",
+              "title": "Old water stain on a hallway ceiling",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-04-22",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "A stain can signal a past leak, and materials that get wet again can grow mold.",
+              "recordText": "Old water stain on the second-floor hallway ceiling below a bathroom. Moisture readings were dry. Owner asked to confirm the source was repaired and to repaint.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
+            },
+            {
+              "id": "bayberry-court-2026-04-insulation-record",
+              "category": "energyHeating",
+              "title": "No record of attic insulation",
+              "location": "Building-wide",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-04-22",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Without insulation, heat escapes through the roof and rooms are harder to keep warm.",
+              "recordText": "Owner could not provide a record of attic insulation. The attic was not accessible during the inspection.",
+              "codeRef": null,
+              "explainerId": "drafts-heating"
+            },
+            {
+              "id": "bayberry-court-2026-04-filters",
+              "category": "smokeHeatReadiness",
+              "title": "Furnace filters overdue for replacement",
+              "location": "In 2 units",
+              "severity": "readiness",
+              "readinessAspect": "smoke",
+              "status": "correctedVerified",
+              "observedOn": "2026-04-22",
+              "correctedOn": "2026-05-13",
+              "verifiedBy": "inspector",
+              "healthImpact": "A filter clogged with dust can restrict airflow and reduce smoke removal.",
+              "recordText": "Readiness check: MERV 13 furnace filters were in place but past the replacement date marked on them. At the follow-up visit, new filters had been installed. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "wildfire-smoke"
             }
           ]
         }
@@ -1568,8 +1707,8 @@
           "month": "2026-04",
           "reportedOn": "2026-04-06",
           "status": "resolved",
-          "verification": "cityVerified",
-          "resolution": "cityVerifiedFix",
+          "verification": "tenantReported",
+          "resolution": "tenantConfirmed",
           "resolvedOn": "2026-05-13",
           "ownerReply": null
         }
@@ -1592,7 +1731,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Fair value · Inspected Apr 2026",
         "rowLine": "none",
-        "topFindingId": null,
+        "topFindingId": "bayberry-court-2026-04-ceiling-stain",
         "historyStates": {
           "bayberry-court-2026-04": "graded:C:81"
         }
@@ -1633,7 +1772,7 @@
           "inspectedOn": "2026-05-12",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-012",
+          "recordRef": "Housing Commission inspection VI-2026-012, owner requested",
           "scope": {
             "unitsInspected": 6,
             "commonAreas": true
@@ -1703,7 +1842,7 @@
               "id": "hawthorn-hall-2026-05-fan",
               "category": "moldMoisture",
               "title": "Weak bathroom exhaust fans",
-              "location": "Units 8 and 27",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "ownerReportsFixed",
@@ -1714,6 +1853,22 @@
               "recordText": "Bathroom exhaust fans moved less air than needed to clear moisture after showers.",
               "codeRef": null,
               "explainerId": "mold-damp"
+            },
+            {
+              "id": "hawthorn-hall-2026-05-cool-room-hours",
+              "category": "smokeHeatReadiness",
+              "title": "Cool room hours not posted",
+              "location": "Common areas",
+              "severity": "readiness",
+              "readinessAspect": "heat",
+              "status": "correctedVerified",
+              "observedOn": "2026-05-12",
+              "correctedOn": "2026-06-09",
+              "verifiedBy": "inspector",
+              "healthImpact": "Knowing when a cool room opens helps tenants plan where to cool off during a heat wave.",
+              "recordText": "Readiness check: an air-conditioned lounge is available, but no notice told tenants when it opens during heat waves. At the follow-up visit, the hours were posted in the lobby. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "extreme-heat"
             }
           ]
         }
@@ -1848,7 +2003,7 @@
               "id": "sorrel-house-2025-12-windows",
               "category": "energyHeating",
               "title": "Drafty single-pane bedroom windows",
-              "location": "Units 2 and 6",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -1857,19 +2012,14 @@
               "verifiedBy": null,
               "healthImpact": "Drafts can make a room harder to keep warm and let heat escape.",
               "recordText": "Single-pane windows with gaps at the sashes. Cold air felt at the frames during the inspection.",
-              "codeRef": {
-                "sourceNumber": 1,
-                "law": "Civil Code",
-                "section": "1941.1(a)(1)",
-                "relation": "mayRelate"
-              },
+              "codeRef": null,
               "explainerId": "drafts-heating"
             },
             {
               "id": "sorrel-house-2025-12-drain",
               "category": "waterEfficiency",
               "title": "Slow bathroom sink drain",
-              "location": "Unit 4",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "ownerReportsFixed",
@@ -1878,13 +2028,40 @@
               "verifiedBy": null,
               "healthImpact": "Mold can grow if the area around the sink stays damp.",
               "recordText": "Bathroom sink drained slowly during the inspection.",
-              "codeRef": {
-                "sourceNumber": 1,
-                "law": "Civil Code",
-                "section": "1941.1(a)(2)",
-                "relation": "mayRelate"
-              },
+              "codeRef": null,
               "explainerId": null
+            },
+            {
+              "id": "sorrel-house-2025-12-escape-window",
+              "category": "safety",
+              "title": "Bedroom window hard to open",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "ownerReportsFixed",
+              "observedOn": "2025-12-03",
+              "correctedOn": "2025-12-19",
+              "verifiedBy": null,
+              "healthImpact": "A window that is hard to open can slow an escape in a fire.",
+              "recordText": "Bedroom window that serves as a second way out was stuck with paint along the sash and opened only with force. The owner reported that the sash was freed.",
+              "codeRef": null,
+              "explainerId": null
+            },
+            {
+              "id": "sorrel-house-2025-12-caulk-mildew",
+              "category": "moldMoisture",
+              "title": "Mildew along bathroom window caulk",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-12-03",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Mold on damp surfaces can irritate the airways and trigger asthma symptoms.",
+              "recordText": "Small areas of surface mildew on the caulk around bathroom windows. Wall readings were dry. Owner asked to clean and recaulk.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
             }
           ]
         }
@@ -1920,7 +2097,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Fair value · Inspected Dec 2025",
         "rowLine": "none",
-        "topFindingId": "sorrel-house-2025-12-windows",
+        "topFindingId": "sorrel-house-2025-12-escape-window",
         "historyStates": {
           "sorrel-house-2025-12": "graded:B:78"
         }
@@ -1961,7 +2138,7 @@
           "inspectedOn": "2026-07-15",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-019",
+          "recordRef": "Housing Commission inspection VI-2026-019, owner requested",
           "scope": {
             "unitsInspected": 5,
             "commonAreas": true
@@ -2042,6 +2219,38 @@
               "recordText": "Readiness check: no room with filtered air set aside for smoke days. This check is part of the app's smoke and heat readiness rubric.",
               "codeRef": null,
               "explainerId": "wildfire-smoke"
+            },
+            {
+              "id": "tanoak-terrace-2026-07-bin-lids",
+              "category": "pests",
+              "title": "Garbage bins left without lids",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "correctedVerified",
+              "observedOn": "2026-07-15",
+              "correctedOn": "2026-08-05",
+              "verifiedBy": "inspector",
+              "healthImpact": "Open garbage draws rats, flies, and cockroaches.",
+              "recordText": "Two of four garbage bins in the enclosure were missing lids, and bags were piled beside them. At the follow-up visit, lidded bins were in place.",
+              "codeRef": null,
+              "explainerId": "pests"
+            },
+            {
+              "id": "tanoak-terrace-2026-07-sliding-door",
+              "category": "energyHeating",
+              "title": "Drafty balcony sliding door",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-07-15",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Drafts can make a room harder to keep warm and let heat escape.",
+              "recordText": "Weatherstripping worn on the balcony sliding door. Air movement felt along the frame.",
+              "codeRef": null,
+              "explainerId": "drafts-heating"
             }
           ]
         }
@@ -2077,7 +2286,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Poor value · Inspected Jul 2026",
         "rowLine": "none",
-        "topFindingId": "tanoak-terrace-2026-07-clean-air",
+        "topFindingId": "tanoak-terrace-2026-07-sliding-door",
         "historyStates": {
           "tanoak-terrace-2026-07": "graded:B:88"
         }
@@ -2198,7 +2407,7 @@
               "id": "elderberry-flats-2026-02-pest-gaps",
               "category": "pests",
               "title": "Gaps where pipes enter the walls",
-              "location": "Units 3 and 9",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -2209,6 +2418,70 @@
               "recordText": "Open gaps around pipes under kitchen and bathroom sinks that let pests in.",
               "codeRef": null,
               "explainerId": "pests"
+            },
+            {
+              "id": "elderberry-flats-2026-02-range-hood",
+              "category": "moldMoisture",
+              "title": "Kitchen range hood fan not working",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "ownerReportsFixed",
+              "observedOn": "2026-02-18",
+              "correctedOn": "2026-02-27",
+              "verifiedBy": null,
+              "healthImpact": "Without a working exhaust fan, moisture from cooking can linger indoors and contribute to mold growth.",
+              "recordText": "Range hood fan did not run on any setting. The owner reported that the fan motor was replaced.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
+            },
+            {
+              "id": "elderberry-flats-2026-02-entry-door",
+              "category": "energyHeating",
+              "title": "Entry door that does not seal when closed",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-02-18",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Drafts can make a room harder to keep warm and let heat escape.",
+              "recordText": "Strike plate misaligned, so the entry door closed but did not press against its weatherstripping. Cold air felt at the edge.",
+              "codeRef": null,
+              "explainerId": "drafts-heating"
+            },
+            {
+              "id": "elderberry-flats-2026-02-ventilation",
+              "category": "smokeHeatReadiness",
+              "title": "Ventilation fan switched off",
+              "location": "Building-wide",
+              "severity": "readiness",
+              "readinessAspect": "smoke",
+              "status": "correctedVerified",
+              "observedOn": "2026-02-18",
+              "correctedOn": "2026-03-04",
+              "verifiedBy": "inspector",
+              "healthImpact": "Without air moving through the filters, smoke that gets indoors stays in the air longer.",
+              "recordText": "Readiness check: the central ventilation fan was switched off at the time of the inspection, so air was not moving through the MERV 13 filters. At the follow-up visit, the fan was running. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "wildfire-smoke"
+            },
+            {
+              "id": "elderberry-flats-2026-02-tub-spouts",
+              "category": "waterEfficiency",
+              "title": "Bathtub spouts drip after shutoff",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-02-18",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "A leak wastes water and can keep nearby surfaces damp, which can lead to mold.",
+              "recordText": "Tub spouts in two studios dripped steadily after the water was turned off. Valve cartridges worn. Owner asked to replace them.",
+              "codeRef": null,
+              "explainerId": "water-leaks"
             }
           ]
         }
@@ -2244,7 +2517,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Good value · Inspected Feb 2026",
         "rowLine": "none",
-        "topFindingId": "elderberry-flats-2026-02-pest-gaps",
+        "topFindingId": "elderberry-flats-2026-02-entry-door",
         "historyStates": {
           "elderberry-flats-2026-02": "graded:B:80"
         }
@@ -2513,7 +2786,7 @@
               "id": "yarrow-apartments-2026-11-mold",
               "category": "moldMoisture",
               "title": "Mold on the bathroom ceiling",
-              "location": "Unit 12",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -2529,6 +2802,38 @@
                 "relation": "mayRelate"
               },
               "explainerId": "mold-damp"
+            },
+            {
+              "id": "yarrow-apartments-2026-11-laundry-droppings",
+              "category": "pests",
+              "title": "Mouse droppings behind the laundry machines",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-11-04",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Mouse droppings can trigger asthma symptoms in people who are sensitive to them.",
+              "recordText": "A small number of old mouse droppings behind the washers. No live mice or nests seen. Owner asked to clean the area and seal gaps.",
+              "codeRef": null,
+              "explainerId": "pests"
+            },
+            {
+              "id": "yarrow-apartments-2026-11-ac-panels",
+              "category": "energyHeating",
+              "title": "Gaps around window air conditioner panels",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "ownerReportsFixed",
+              "observedOn": "2026-11-04",
+              "correctedOn": "2026-11-25",
+              "verifiedBy": null,
+              "healthImpact": "Drafts can make a room harder to keep warm and let heat escape.",
+              "recordText": "Side panels on window air conditioners were cracked, leaving gaps to the outside. The owner reported that the panels were replaced and sealed.",
+              "codeRef": null,
+              "explainerId": "drafts-heating"
             }
           ]
         }
@@ -2540,7 +2845,7 @@
           "month": "2026-11",
           "reportedOn": "2026-11-02",
           "status": "open",
-          "verification": "cityVerified",
+          "verification": "tenantReported",
           "resolution": null,
           "resolvedOn": null,
           "ownerReply": null
@@ -2599,7 +2904,7 @@
           "inspectedOn": "2026-09-09",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-027",
+          "recordRef": "Housing Commission inspection VI-2026-027, owner requested",
           "scope": {
             "unitsInspected": 2,
             "commonAreas": false
@@ -2660,7 +2965,7 @@
               "id": "manzanita-place-2026-09-latch",
               "category": "safety",
               "title": "Broken bedroom window latch",
-              "location": "Unit 5",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -2671,6 +2976,22 @@
               "recordText": "Bedroom window latch broken; window does not lock.",
               "codeRef": null,
               "explainerId": null
+            },
+            {
+              "id": "manzanita-place-2026-09-thermostat-knob",
+              "category": "energyHeating",
+              "title": "Heater thermostat knob missing",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-09-09",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "If the heat cannot be set easily, rooms may stay colder than people need.",
+              "recordText": "Thermostat knob missing on the living room wall heater. The heater ran and reached 68°F, but the setting could be changed only with a tool. Owner asked to replace the knob.",
+              "codeRef": null,
+              "explainerId": "cold-homes"
             }
           ]
         }
@@ -2739,7 +3060,7 @@
           "inspectedOn": "2026-09-22",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-031",
+          "recordRef": "Housing Commission inspection VI-2026-031, owner requested",
           "scope": {
             "unitsInspected": 4,
             "commonAreas": true
@@ -2825,7 +3146,7 @@
               "id": "wren-court-2026-09-weatherstripping",
               "category": "energyHeating",
               "title": "Worn weatherstripping on two bedroom windows",
-              "location": "Units 5 and 11",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "ownerReportsFixed",
@@ -2951,7 +3272,7 @@
               "id": "wren-court-2025-03-window",
               "category": "energyHeating",
               "title": "Cracked bedroom window",
-              "location": "Unit 9",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -2967,6 +3288,38 @@
                 "relation": "mayRelate"
               },
               "explainerId": "drafts-heating"
+            },
+            {
+              "id": "wren-court-2025-03-sink-cabinet",
+              "category": "moldMoisture",
+              "title": "Water-stained cabinet floor under the kitchen sink",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "correctedVerified",
+              "observedOn": "2025-03-10",
+              "correctedOn": "2025-04-02",
+              "verifiedBy": "inspector",
+              "healthImpact": "Wood that stays wet can grow mold, which can irritate the airways.",
+              "recordText": "Cabinet floor under the kitchen sink stained and soft from a past drain leak. Readings were dry, and no active leak was found. Corrected at the follow-up visit.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
+            },
+            {
+              "id": "wren-court-2025-03-west-shades",
+              "category": "smokeHeatReadiness",
+              "title": "West-facing windows without shades",
+              "location": "Building-wide",
+              "severity": "readiness",
+              "readinessAspect": "heat",
+              "status": "open",
+              "observedOn": "2025-03-10",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Rooms that get afternoon sun without shade can overheat, raising the risk of heat illness.",
+              "recordText": "Readiness check: west-facing windows had no blinds, shades, or exterior shading. No filtration plan for smoke days was in place either. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "extreme-heat"
             }
           ]
         }
@@ -3114,7 +3467,7 @@
               "id": "toyon-house-2026-03-fan",
               "category": "moldMoisture",
               "title": "Bathroom exhaust fan not working",
-              "location": "Unit 7",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -3125,6 +3478,38 @@
               "recordText": "Bathroom exhaust fan did not run. At the follow-up visit, the fan worked.",
               "codeRef": null,
               "explainerId": "mold-damp"
+            },
+            {
+              "id": "toyon-house-2026-03-vent-screen",
+              "category": "pests",
+              "title": "Torn screen on a crawl space vent",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "correctedVerified",
+              "observedOn": "2026-03-30",
+              "correctedOn": "2026-04-16",
+              "verifiedBy": "inspector",
+              "healthImpact": "Openings into the building let rodents in, and their droppings can trigger asthma.",
+              "recordText": "Screen torn on a foundation vent, leaving an opening into the crawl space. At the follow-up visit, the screen had been replaced.",
+              "codeRef": null,
+              "explainerId": "pests"
+            },
+            {
+              "id": "toyon-house-2026-03-radiator-valve",
+              "category": "energyHeating",
+              "title": "Radiator valve stuck partly closed",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-03-30",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Rooms that are slow to warm can stay cold on winter mornings.",
+              "recordText": "Radiator valve stuck partly closed. The room reached 68°F but warmed slowly. Owner asked to service the valve.",
+              "codeRef": null,
+              "explainerId": "cold-homes"
             }
           ]
         }
@@ -3136,8 +3521,8 @@
           "month": "2026-01",
           "reportedOn": "2026-01-21",
           "status": "resolved",
-          "verification": "cityVerified",
-          "resolution": "cityVerifiedFix",
+          "verification": "tenantReported",
+          "resolution": "tenantConfirmed",
           "resolvedOn": "2026-02-25",
           "ownerReply": null
         }
@@ -3160,7 +3545,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Good value · Inspected Mar 2026",
         "rowLine": "none",
-        "topFindingId": null,
+        "topFindingId": "toyon-house-2026-03-radiator-valve",
         "historyStates": {
           "toyon-house-2026-03": "graded:B:86"
         }
@@ -3265,7 +3650,7 @@
               "id": "ceanothus-flats-2025-11-heater",
               "category": "energyHeating",
               "title": "Heater cycles off, rooms below 64°F at night",
-              "location": "Units 2 and 8",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -3286,7 +3671,7 @@
               "id": "ceanothus-flats-2025-11-mold",
               "category": "moldMoisture",
               "title": "Mold around bedroom windows",
-              "location": "Units 5 and 10",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -3302,6 +3687,70 @@
                 "relation": "mayRelate"
               },
               "explainerId": "mold-damp"
+            },
+            {
+              "id": "ceanothus-flats-2025-11-alarm-placement",
+              "category": "safety",
+              "title": "Smoke alarm mounted close to the stove",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "correctedVerified",
+              "observedOn": "2025-11-18",
+              "correctedOn": "2025-12-09",
+              "verifiedBy": "inspector",
+              "healthImpact": "A working smoke alarm, properly installed, gives you time to get out during a fire.",
+              "recordText": "Hallway smoke alarm mounted close to the kitchen range. The alarm worked. Owner asked to move it farther from the kitchen. At the follow-up visit, the alarm had been moved.",
+              "codeRef": null,
+              "explainerId": null
+            },
+            {
+              "id": "ceanothus-flats-2025-11-trash-enclosure",
+              "category": "pests",
+              "title": "Food waste spilled in the trash enclosure",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-11-18",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Spilled food waste draws rats and cockroaches.",
+              "recordText": "Spilled food waste and loose bags on the floor of the trash enclosure. Owner asked to clean the area and keep bins covered.",
+              "codeRef": null,
+              "explainerId": "pests"
+            },
+            {
+              "id": "ceanothus-flats-2025-11-cool-room-ac",
+              "category": "smokeHeatReadiness",
+              "title": "Air conditioner in the cool room not cooling",
+              "location": "Common areas",
+              "severity": "readiness",
+              "readinessAspect": "heat",
+              "status": "correctedVerified",
+              "observedOn": "2025-11-18",
+              "correctedOn": "2025-12-09",
+              "verifiedBy": "inspector",
+              "healthImpact": "If the cool room does not stay cool, tenants have fewer places to escape the heat during a heat wave.",
+              "recordText": "Readiness check: the air conditioner in the ground-floor community room ran but did not cool the room. At the follow-up visit, the system had been serviced and was cooling. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "extreme-heat"
+            },
+            {
+              "id": "ceanothus-flats-2025-11-toilet-valve",
+              "category": "waterEfficiency",
+              "title": "Drip at a toilet shutoff valve",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-11-18",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "A leak wastes water and can keep the floor damp, which can lead to mold.",
+              "recordText": "Slow drip at the toilet supply shutoff valve. Floor below was damp but sound. Owner asked to replace the valve.",
+              "codeRef": null,
+              "explainerId": "water-leaks"
             }
           ]
         }
@@ -3400,7 +3849,7 @@
           "inspectedOn": "2026-01-27",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-003",
+          "recordRef": "Housing Commission inspection VI-2026-003, owner requested",
           "scope": {
             "unitsInspected": 6,
             "commonAreas": true
@@ -3592,7 +4041,7 @@
           "inspectedOn": "2026-10-28",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-035",
+          "recordRef": "Housing Commission inspection VI-2026-035, owner requested",
           "scope": {
             "unitsInspected": 6,
             "commonAreas": true
@@ -3662,7 +4111,7 @@
               "id": "kestrel-place-2026-10-toilet",
               "category": "waterEfficiency",
               "title": "Leaky toilet fill valve",
-              "location": "Unit 41",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -3671,13 +4120,40 @@
               "verifiedBy": "inspector",
               "healthImpact": "A leaking toilet wastes water.",
               "recordText": "Toilet fill valve ran constantly. At the follow-up visit, the valve had been replaced.",
-              "codeRef": {
-                "sourceNumber": 1,
-                "law": "Civil Code",
-                "section": "1941.1(a)(2)",
-                "relation": "mayRelate"
-              },
+              "codeRef": null,
               "explainerId": "water-leaks"
+            },
+            {
+              "id": "kestrel-place-2026-10-bath-mold",
+              "category": "moldMoisture",
+              "title": "Small mold spots on a bathroom ceiling",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-10-28",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Damp and mold can irritate the airways and trigger asthma symptoms.",
+              "recordText": "Small patches of surface mold on the bathroom ceiling above the shower. The exhaust fan worked. Owner asked to clean and repaint.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
+            },
+            {
+              "id": "kestrel-place-2026-10-cable-gap",
+              "category": "pests",
+              "title": "Unsealed cable opening in the garage wall",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-10-28",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Gaps let mice in, and their droppings can trigger asthma.",
+              "recordText": "Opening around cable lines where they enter the garage wall, large enough for mice. Owner asked to seal it.",
+              "codeRef": null,
+              "explainerId": "pests"
             }
           ]
         }
@@ -3713,7 +4189,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Good value · Inspected Oct 2026",
         "rowLine": "none",
-        "topFindingId": null,
+        "topFindingId": "kestrel-place-2026-10-bath-mold",
         "historyStates": {
           "kestrel-place-2026-10": "graded:A:94"
         }
@@ -3824,7 +4300,7 @@
               "id": "plover-court-2025-04-closet-damp",
               "category": "moldMoisture",
               "title": "Damp closet wall",
-              "location": "Unit 6",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -3840,7 +4316,7 @@
               "id": "plover-court-2025-04-window-seals",
               "category": "energyHeating",
               "title": "Worn window seals",
-              "location": "Units 2 and 8",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -3849,13 +4325,40 @@
               "verifiedBy": null,
               "healthImpact": "Drafts can make a room harder to keep warm and let heat escape.",
               "recordText": "Window seals cracked and gapped in living rooms and bedrooms. Cold air felt at the frames.",
-              "codeRef": {
-                "sourceNumber": 1,
-                "law": "Civil Code",
-                "section": "1941.1(a)(1)",
-                "relation": "mayRelate"
-              },
+              "codeRef": null,
               "explainerId": "drafts-heating"
+            },
+            {
+              "id": "plover-court-2025-04-basement-handrail",
+              "category": "safety",
+              "title": "Loose handrail on the basement stairs",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "correctedVerified",
+              "observedOn": "2025-04-29",
+              "correctedOn": "2025-05-13",
+              "verifiedBy": "inspector",
+              "healthImpact": "A handrail that shifts under weight may not hold when someone needs it to stop a fall.",
+              "recordText": "Handrail on the basement stairs pulled away from the wall at one bracket. At the follow-up visit, the bracket had been reattached.",
+              "codeRef": null,
+              "explainerId": null
+            },
+            {
+              "id": "plover-court-2025-04-roach-droppings",
+              "category": "pests",
+              "title": "Cockroach droppings in kitchen cabinets",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-04-29",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Cockroach allergens can trigger asthma symptoms in people who are sensitive to them.",
+              "recordText": "Small amounts of cockroach droppings at the back of lower kitchen cabinets. No live cockroaches seen. Owner asked to clean and schedule pest control.",
+              "codeRef": null,
+              "explainerId": "pests"
             }
           ]
         }
@@ -3990,7 +4493,7 @@
               "category": "energyHeating",
               "title": "No working heat in the bedroom",
               "shortTitle": "no working heat",
-              "location": "Unit 4",
+              "location": "In a unit",
               "severity": "critical",
               "readinessAspect": null,
               "status": "open",
@@ -3998,7 +4501,7 @@
               "correctedOn": null,
               "verifiedBy": null,
               "healthImpact": "Without heat, a home can stay cold for long periods, which is linked to breathing and heart problems.",
-              "recordText": "Complaint inspection of one unit. Bedroom heating appliance inoperable. Lack of adequate heating. Notice issued with a correction deadline. Reinspection scheduled.",
+              "recordText": "Complaint inspection of one unit. Bedroom heating appliance inoperable. Lack of adequate heating. Notice issued with a correction deadline. City follow-up visit scheduled.",
               "codeRef": {
                 "sourceNumber": 4,
                 "law": "Health and Safety Code",
@@ -4011,7 +4514,7 @@
               "id": "heron-flats-2026-11-roof-leak",
               "category": "moldMoisture",
               "title": "Water stains on the living room ceiling from a roof leak",
-              "location": "Unit 4",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -4110,7 +4613,7 @@
           "inspectedOn": "2026-05-20",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-014",
+          "recordRef": "Housing Commission inspection VI-2026-014, owner requested",
           "scope": {
             "unitsInspected": 2,
             "commonAreas": true
@@ -4180,7 +4683,7 @@
               "id": "finch-house-2026-05-back-door",
               "category": "energyHeating",
               "title": "Drafty back door",
-              "location": "Unit 3",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -4189,13 +4692,56 @@
               "verifiedBy": null,
               "healthImpact": "Drafts can make a room harder to keep warm and let heat escape.",
               "recordText": "Daylight visible around the back door frame; weatherstripping missing.",
-              "codeRef": {
-                "sourceNumber": 1,
-                "law": "Civil Code",
-                "section": "1941.1(a)(1)",
-                "relation": "mayRelate"
-              },
+              "codeRef": null,
               "explainerId": "drafts-heating"
+            },
+            {
+              "id": "finch-house-2026-05-loose-outlet",
+              "category": "safety",
+              "title": "Outlet loose in its wall box",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-05-20",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Loose wiring connections inside an outlet can overheat and start a fire.",
+              "recordText": "Bedroom outlet moved in its box when a plug was pulled out. The outlet worked, and the cover plate was in place. Owner asked to secure it.",
+              "codeRef": null,
+              "explainerId": null
+            },
+            {
+              "id": "finch-house-2026-05-downspout",
+              "category": "moldMoisture",
+              "title": "Downspout emptying against the foundation",
+              "location": "Building-wide",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-05-20",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Water collecting against a wall can soak into it and lead to mold indoors.",
+              "recordText": "Rear downspout disconnected and draining against the foundation wall. Moisture readings slightly elevated on the inside of that wall. Owner asked to reconnect it.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
+            },
+            {
+              "id": "finch-house-2026-05-wasp-nest",
+              "category": "pests",
+              "title": "Wasp nest under the back eaves",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "correctedVerified",
+              "observedOn": "2026-05-20",
+              "correctedOn": "2026-06-10",
+              "verifiedBy": "inspector",
+              "healthImpact": "A nest near a doorway raises the risk of stings, which can be dangerous for people with allergies.",
+              "recordText": "Active wasp nest under the eaves above the back door. At the follow-up visit, the nest had been removed.",
+              "codeRef": null,
+              "explainerId": null
             }
           ]
         }
@@ -4219,7 +4765,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Inspected May 2026",
         "rowLine": "none",
-        "topFindingId": "finch-house-2026-05-back-door",
+        "topFindingId": "finch-house-2026-05-loose-outlet",
         "historyStates": {
           "finch-house-2026-05": "graded:B:83"
         }
@@ -4254,7 +4800,7 @@
           "inspectedOn": "2026-08-04",
           "basis": "voluntary",
           "provenance": "illustrative",
-          "recordRef": "Voluntary inspection VI-2026-022",
+          "recordRef": "Housing Commission inspection VI-2026-022, owner requested",
           "scope": {
             "unitsInspected": 2,
             "commonAreas": true
@@ -4335,6 +4881,38 @@
               "recordText": "Readiness check: no portable HEPA air cleaner or filtered room for smoke days. This check is part of the app's smoke and heat readiness rubric.",
               "codeRef": null,
               "explainerId": "wildfire-smoke"
+            },
+            {
+              "id": "sparrow-house-2026-08-basement-damp",
+              "category": "moldMoisture",
+              "title": "Damp walls in the basement laundry area",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-08-04",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Damp and mold can irritate the airways and trigger asthma symptoms.",
+              "recordText": "Moisture readings elevated on the lower basement walls near the laundry. Light surface mildew on one wall. No active leak found.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
+            },
+            {
+              "id": "sparrow-house-2026-08-damper",
+              "category": "energyHeating",
+              "title": "Fireplace damper stuck open",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-08-04",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "An open chimney lets heat escape and makes a room harder to keep warm in cold weather.",
+              "recordText": "Living room fireplace damper would not close, leaving the chimney open to outside air. Owner asked to repair it.",
+              "codeRef": null,
+              "explainerId": "drafts-heating"
             }
           ]
         }
@@ -4358,7 +4936,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Great value · Inspected Aug 2026",
         "rowLine": "none",
-        "topFindingId": "sparrow-house-2026-08-air-cleaner",
+        "topFindingId": "sparrow-house-2026-08-basement-damp",
         "historyStates": {
           "sparrow-house-2026-08": "graded:A:91"
         }
@@ -4463,7 +5041,7 @@
               "id": "juniper-court-2025-10-faucet",
               "category": "waterEfficiency",
               "title": "Dripping kitchen faucet",
-              "location": "Unit 4",
+              "location": "In a unit",
               "severity": "standard",
               "readinessAspect": null,
               "status": "correctedVerified",
@@ -4472,13 +5050,72 @@
               "verifiedBy": "inspector",
               "healthImpact": "A leak wastes water and can keep nearby surfaces damp, which can lead to mold.",
               "recordText": "Kitchen faucet dripped steadily when closed. At the follow-up visit, the faucet had been repaired.",
-              "codeRef": {
-                "sourceNumber": 1,
-                "law": "Civil Code",
-                "section": "1941.1(a)(2)",
-                "relation": "mayRelate"
-              },
+              "codeRef": null,
               "explainerId": "water-leaks"
+            },
+            {
+              "id": "juniper-court-2025-10-stair-nosing",
+              "category": "safety",
+              "title": "Loose metal edge on a stairwell step",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-10-07",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "A loose stair edge can make someone trip and fall.",
+              "recordText": "Metal nosing loose on one step in the main stairwell. Owner asked to secure it.",
+              "codeRef": null,
+              "explainerId": null
+            },
+            {
+              "id": "juniper-court-2025-10-shower-grout",
+              "category": "moldMoisture",
+              "title": "Mold in the shower grout and caulk",
+              "location": "In a unit",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-10-07",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Damp and mold can irritate the airways and trigger asthma symptoms.",
+              "recordText": "Surface mold in the shower grout and along the tub caulk. Wall readings behind the tile were dry. Owner asked to clean and regrout.",
+              "codeRef": null,
+              "explainerId": "mold-damp"
+            },
+            {
+              "id": "juniper-court-2025-10-laundry-door",
+              "category": "pests",
+              "title": "Gap under the laundry room door",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-10-07",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "Gaps let mice and cockroaches in, and their droppings can trigger asthma.",
+              "recordText": "Door sweep missing on the laundry room door, leaving a gap to the outside. Owner asked to install one.",
+              "codeRef": null,
+              "explainerId": "pests"
+            },
+            {
+              "id": "juniper-court-2025-10-slow-heaters",
+              "category": "energyHeating",
+              "title": "Wall heaters slow to reach 68°F",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2025-10-07",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "When a heater is slow to warm a room, the room can stay cold after the heat comes on.",
+              "recordText": "Wall heaters took more than an hour to bring living rooms to 68°F. Heater filters were clogged with dust. Owner asked to service the heaters.",
+              "codeRef": null,
+              "explainerId": "cold-homes"
             }
           ]
         }
@@ -4514,7 +5151,7 @@
         "sinceLastGradeLine": null,
         "rowSummary": "Inspected Oct 2025",
         "rowLine": "none",
-        "topFindingId": null,
+        "topFindingId": "juniper-court-2025-10-stair-nosing",
         "historyStates": {
           "juniper-court-2025-10": "graded:B:82"
         }
@@ -4541,7 +5178,7 @@
           "asOf": "2026-08"
         }
       ],
-      "rentControl": "notCovered",
+      "rentControl": "partiallyCovered",
       "photo": null,
       "inspections": [
         {
@@ -4619,7 +5256,7 @@
               "id": "towhee-apartments-2026-02-mold",
               "category": "moldMoisture",
               "title": "Mold in the bathrooms",
-              "location": "Units 7 and 15",
+              "location": "In 2 units",
               "severity": "standard",
               "readinessAspect": null,
               "status": "open",
@@ -4650,12 +5287,60 @@
               "healthImpact": "A smoke alarm without power can't warn people of a fire.",
               "recordText": "Smoke alarm chirping for a low battery. At the follow-up visit, the alarm worked.",
               "codeRef": {
-                "sourceNumber": 44,
-                "law": "Berkeley Municipal Code",
-                "section": "19.40.070",
+                "sourceNumber": 5,
+                "law": "Health and Safety Code",
+                "section": "13113.7(d)(2)(B)",
                 "relation": "mayRelate"
               },
               "explainerId": null
+            },
+            {
+              "id": "towhee-apartments-2026-02-trash-door",
+              "category": "pests",
+              "title": "Trash room door left propped open",
+              "location": "Common areas",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "open",
+              "observedOn": "2026-02-02",
+              "correctedOn": null,
+              "verifiedBy": null,
+              "healthImpact": "An open trash room lets rats and other pests reach the garbage.",
+              "recordText": "Trash room door was propped open to the alley, and its closer was disconnected. Owner asked to reconnect the closer.",
+              "codeRef": null,
+              "explainerId": "pests"
+            },
+            {
+              "id": "towhee-apartments-2026-02-thermostats",
+              "category": "energyHeating",
+              "title": "Thermostats that do not hold their settings",
+              "location": "In 2 units",
+              "severity": "standard",
+              "readinessAspect": null,
+              "status": "ownerReportsFixed",
+              "observedOn": "2026-02-02",
+              "correctedOn": "2026-02-20",
+              "verifiedBy": null,
+              "healthImpact": "Heat that drops overnight can leave rooms cold when people wake.",
+              "recordText": "Programmable thermostats reset to a low setback temperature each night. Rooms measured 68°F during the visit. The owner reported that the thermostats were reprogrammed.",
+              "codeRef": null,
+              "explainerId": "cold-homes"
+            },
+            {
+              "id": "towhee-apartments-2026-02-filter-gap",
+              "category": "smokeHeatReadiness",
+              "title": "Gap around the air handler filter",
+              "location": "Building-wide",
+              "severity": "readiness",
+              "readinessAspect": "smoke",
+              "status": "correctedVerified",
+              "observedOn": "2026-02-02",
+              "correctedOn": "2026-02-12",
+              "verifiedBy": "inspector",
+              "healthImpact": "Gaps around an air filter can let smoke particles pass through the system without being filtered.",
+              "recordText": "Readiness check: the MERV 13 filter in the central air handler did not sit flush in its slot, so some air could pass around it. At the follow-up visit, the filter was seated and the gap was sealed. This check is part of the app's smoke and heat readiness rubric.",
+              "codeRef": null,
+              "explainerId": "wildfire-smoke"
             }
           ]
         }
@@ -4766,7 +5451,6 @@
       "steps": [
         "Leave or move to a safe place.",
         "Call 911 from a safe place.",
-        "Smell gas? After 911, call PG&E at 1-800-743-5000.",
         "When everyone is safe, tell your landlord or manager.",
         "You can report it and write a letter later."
       ],
@@ -4890,10 +5574,7 @@
         "Drafts make rooms harder to heat and waste energy. Ask for weatherstripping or window repair."
       ],
       "letterSentence": "Cold air comes in around the windows or doors.",
-      "mayRelateTo": {
-        "sourceNumber": 1,
-        "text": "California Civil Code section 1941.1, which lists weather protection, including unbroken windows and doors"
-      },
+      "mayRelateTo": null,
       "explainerId": "drafts-heating"
     },
     {
@@ -4939,10 +5620,7 @@
         "A small leak still wastes water and can lead to damp. Ask for a repair before it spreads."
       ],
       "letterSentence": "A faucet or pipe in my home is dripping.",
-      "mayRelateTo": {
-        "sourceNumber": 1,
-        "text": "California Civil Code section 1941.1, which lists plumbing in good working order"
-      },
+      "mayRelateTo": null,
       "explainerId": "water-leaks"
     },
     {
@@ -4953,7 +5631,7 @@
       "tier": "urgent",
       "guidance": [
         "Tell your landlord now and ask them to fix the moisture source, not just clean the surface.",
-        "Avoid disturbing widespread mold. If you have asthma, another lung condition, or a weakened immune system, avoid staying in the home or being there while it's cleaned, and ask a health professional for advice."
+        "Avoid disturbing widespread mold. If you have asthma, COPD, or a weakened immune system, CDC advises not staying in a moldy home or being there while it's cleaned. Ask a health professional for advice."
       ],
       "letterSentence": "There is a large area of mold or spreading dampness in my home.",
       "mayRelateTo": {
@@ -5079,7 +5757,7 @@
       "letterSentence": "A smoke or carbon monoxide alarm in my home is missing or doesn't work.",
       "mayRelateTo": {
         "sourceNumber": 5,
-        "text": "California Health and Safety Code sections 13113.7 and 17926, which require working smoke alarms and, in certain homes, carbon monoxide alarms"
+        "text": "California Health and Safety Code sections 13113.7, 17926, and 17926.1, which require working smoke alarms and, in certain homes, carbon monoxide alarms"
       },
       "explainerId": null
     },
@@ -5091,6 +5769,7 @@
       "tier": "emergency",
       "guidance": [
         "Call 911 now.",
+        "If it may be heat stroke, move the person to a cooler place and cool them with cool cloths or a cool bath. Don't give them anything to drink.",
         "While you wait, follow the dispatcher's instructions."
       ],
       "letterSentence": "Someone in my home became unwell during extreme heat or wildfire smoke.",
@@ -5137,7 +5816,7 @@
       "letterSentence": "Part of the ceiling, floor, or stairs in my building looks unsafe.",
       "mayRelateTo": {
         "sourceNumber": 4,
-        "text": "California Health and Safety Code section 17920.3, which lists structural hazards as substandard conditions"
+        "text": "California Health and Safety Code section 17920.3, which lists structural hazards that can make a building substandard"
       },
       "explainerId": null
     },
@@ -5248,7 +5927,7 @@
       "title": "Extreme heat",
       "summary": "Hot rooms can cause heat exhaustion or heat stroke. Shade and effective cooling help limit indoor heat.",
       "whatToDo": "Move somewhere cooler during dangerous heat. Call 911 if someone is confused or faints.",
-      "climateLink": "Climate change is making dangerous heat more common, and California researchers found that homes can overheat during heat waves, especially without effective cooling.",
+      "climateLink": "Climate change is making dangerous heat more common, and many coastal California homes have no air conditioning, which leaves them vulnerable in heat waves.",
       "relatedCategories": [
         "smokeHeatReadiness"
       ],
@@ -5355,7 +6034,7 @@
       "id": "housing-code-inspections",
       "groupId": "repairs",
       "name": "Berkeley Housing Code Inspections",
-      "summary": "You can ask the City for an inspection. The City suggests telling your landlord first. If the City finds a violation, it issues a notice with a correction date.",
+      "summary": "You can ask the City for an inspection. Its request form asks you to certify that you told your landlord first. If the City finds a violation, it issues a notice with a correction date.",
       "phones": [
         {
           "label": "Call Housing Code Inspections",
@@ -5368,7 +6047,7 @@
         "address": "hci@berkeleyca.gov"
       },
       "website": {
-        "label": "Request an inspection",
+        "label": "Request a City inspection",
         "url": "https://berkeleyca.gov/city-services/report-pay/tenant-request-housing-inspection"
       },
       "sourceNumbers": [
@@ -5510,7 +6189,7 @@
     },
     {
       "number": 5,
-      "citation": "California. *Health and Safety Code*. Secs. 13113.7 and 17926. California Legislative Information. Accessed 5 Dec. 2026.",
+      "citation": "California. *Health and Safety Code*. Secs. 13113.7, 17926, and 17926.1. California Legislative Information. Accessed 8 Dec. 2026.",
       "links": [
         {
           "label": "Section 13113.7 (smoke alarms)",
@@ -5521,12 +6200,20 @@
           "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17926"
         },
         {
+          "label": "Section 17926.1 (carbon monoxide alarms in rentals)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17926.1"
+        },
+        {
           "label": "Section 13113.7 (copy)",
           "url": "https://california.public.law/codes/health_and_safety_code_section_13113.7"
         },
         {
           "label": "Section 17926 (copy)",
           "url": "https://california.public.law/codes/health_and_safety_code_section_17926"
+        },
+        {
+          "label": "Section 17926.1 (copy)",
+          "url": "https://california.public.law/codes/health_and_safety_code_section_17926.1"
         }
       ]
     },
@@ -5616,7 +6303,7 @@
     },
     {
       "number": 14,
-      "citation": "City of Berkeley. *Climate Action and Resilience Update*. 1 Dec. 2026.",
+      "citation": "City of Berkeley. *2026 Climate Action & Resilience Update*. 1 Dec. 2026.",
       "links": [
         {
           "label": "City of Berkeley (PDF)",
@@ -6114,7 +6801,7 @@
     },
     {
       "number": 63,
-      "citation": "United States, Environmental Protection Agency. “Indoor Air Quality and Changing Outdoor Environments.” *EPA*, 15 July 2026.",
+      "citation": "United States Environmental Protection Agency. “Indoor Air Quality and Changing Outdoor Environments.” *EPA*, 15 July 2026.",
       "links": [
         {
           "label": "EPA",
@@ -6183,6 +6870,176 @@
         {
           "label": "California Public Law (copy)",
           "url": "https://california.public.law/codes/civil_code_section_1941.3"
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "citation": "City of Berkeley, Planning Department, Office of Energy and Sustainable Development. *BESO Compliance Guide: Time-of-Sale Requirements for Small Residential Buildings*. Updated July 2026.",
+      "links": [
+        {
+          "label": "City of Berkeley (PDF)",
+          "url": "https://berkeleyca.gov/sites/default/files/2025-12/BESO-Compliance-Guide-Small-Residential-Buildings.pdf"
+        }
+      ]
+    },
+    {
+      "number": 71,
+      "citation": "Smith, Linda, and Dennis McCoskrie. *Residential Electrical Distribution System Fires*. U.S. Consumer Product Safety Commission, Dec. 1987. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "CPSC (PDF)",
+          "url": "https://www.cpsc.gov/s3fs-public/reselecfire.pdf#page=38"
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "citation": "Lee, Katie, et al. “Wasps and Bees.” *University of Minnesota Extension*. Reviewed 2025. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "University of Minnesota Extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/wasps-and-bees"
+        }
+      ]
+    },
+    {
+      "number": 73,
+      "citation": "United States Environmental Protection Agency. “Showerheads.” *WaterSense*, 3 Mar. 2026. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "EPA WaterSense",
+          "url": "https://www.epa.gov/watersense/showerheads"
+        }
+      ]
+    },
+    {
+      "number": 74,
+      "citation": "Electrical Safety Foundation International. *Home Fire Safety for Older Adults: A Safety Awareness Program Toolkit*. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "ESFI (PDF)",
+          "url": "https://www.esfi.org/wp-content/uploads/2021/06/Home-Fire-Safety-for-Older-Adults-Safety-Awareness-Program-Toolkit.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "number": 75,
+      "citation": "United States Environmental Protection Agency. “Extreme Heat and Indoor Air Quality.” *EPA*, 17 Aug. 2026. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "EPA",
+          "url": "https://www.epa.gov/emergencies-iaq/extreme-heat-and-indoor-air-quality"
+        }
+      ]
+    },
+    {
+      "number": 76,
+      "citation": "Massachusetts Department of Public Health. “Use of Moisture Measuring Devices for Evaluating Water Damage in Buildings.” *Mass.gov*. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "Mass.gov",
+          "url": "https://www.mass.gov/info-details/use-of-moisture-measuring-devices-for-evaluating-water-damage-in-buildings"
+        }
+      ]
+    },
+    {
+      "number": 77,
+      "citation": "Holder, Amara, et al. *Best Practices Guide for Improving Indoor Air Quality in Commercial/Public Buildings During Wildland Fire Smoke Events*. U.S. Environmental Protection Agency, May 2025. EPA/600/R-25/115. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "EPA National Service Center for Environmental Publications",
+          "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101HCVK.TXT"
+        }
+      ]
+    },
+    {
+      "number": 78,
+      "citation": "City of Fredericksburg, Fire Department. “Safety Tips.” *City of Fredericksburg*. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "City of Fredericksburg",
+          "url": "https://www.fredericksburgva.gov/594/Safety-Tips"
+        }
+      ]
+    },
+    {
+      "number": 79,
+      "citation": "Centers for Disease Control and Prevention. “How to Seal Up to Prevent Rodents.” *Healthy Pets, Healthy People*, 8 Apr. 2024. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "CDC",
+          "url": "https://www.cdc.gov/healthy-pets/rodent-control/seal-up.html"
+        }
+      ]
+    },
+    {
+      "number": 80,
+      "citation": "Sutherland, A. M., et al. “Cockroaches.” *UC Statewide Integrated Pest Management Program*, University of California Agriculture and Natural Resources, Dec. 2019. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "UC IPM",
+          "url": "https://ipm.ucanr.edu/home-and-landscape/cockroaches/"
+        }
+      ]
+    },
+    {
+      "number": 81,
+      "citation": "Gerry, A. C. “Flies.” *UC Statewide Integrated Pest Management Program*, University of California Agriculture and Natural Resources, May 2015. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "UC IPM",
+          "url": "https://ipm.ucanr.edu/home-and-landscape/flies/"
+        }
+      ]
+    },
+    {
+      "number": 82,
+      "citation": "United States Environmental Protection Agency. “Appendix A: Model Program for the State School Environmental Health Guidelines.” *EPA*. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "EPA",
+          "url": "https://www.epa.gov/schools/appendix-model-program-state-school-environmental-health-guidelines"
+        }
+      ]
+    },
+    {
+      "number": 83,
+      "citation": "Sachs, O., et al. *Field Evaluation of Programmable Thermostats*. U.S. Department of Energy, Dec. 2012. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "Department of Energy (PDF)",
+          "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/field_eval_thermostats.pdf"
+        }
+      ]
+    },
+    {
+      "number": 84,
+      "citation": "United States Department of Energy. “Building Enclosure: Building Science - Intro Moisture Flow.” *Building Science Education*. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "Department of Energy",
+          "url": "https://bsesc.energy.gov/energy-basics/building-enclosure-building-science-intro-moisture-flow"
+        }
+      ]
+    },
+    {
+      "number": 85,
+      "citation": "United States Department of Energy. “Fireplaces.” *Energy Savers*, 31 May 2006. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "Department of Energy (PDF)",
+          "url": "https://www.energy.gov/sites/prod/files/gcprod/documents/RFIRegReview_HPBAAppendixA_03212011.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "number": 86,
+      "citation": "Workplace Health and Safety Queensland. “Safe Design and Use of Stairs.” *WorkSafe Queensland*, 10 Feb. 2020. Accessed 13 Dec. 2026.",
+      "links": [
+        {
+          "label": "WorkSafe Queensland",
+          "url": "https://www.worksafe.qld.gov.au/safety-and-prevention/hazards/workplace-hazards/slips-trips-and-falls/safe-design-and-use-of-stairs"
         }
       ]
     }
